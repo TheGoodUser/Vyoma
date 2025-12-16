@@ -1,0 +1,18 @@
+enum ArticleCategoryEnum {
+  news,
+  opinion,
+  review,
+  interview,
+  feature,
+  analysis,
+  guide,
+  tutorial,
+  report,
+  editorial,
+  announcement,
+  column,
+  profile,
+  commentary,
+  investigation,
+  political,
+}
