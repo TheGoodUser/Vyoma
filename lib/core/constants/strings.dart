@@ -1,9 +1,12 @@
 import 'package:intl/intl.dart';
-import 'package:vyoma/features/editor/models/snack_bar_messages.dart';
-import 'package:vyoma/features/editor/widgets/box_title.dart';
+import 'package:vyoma/features/home/editor/models/snack_bar_messages.dart';
+import 'package:vyoma/features/home/editor/widgets/box_title.dart';
 
 class AppStrings {
   AppStrings._();
+
+  // redirect URIs
+  static const String redirectUri = "io.vyoma.news://login-callback/";
 
   // date and time
   // SAMPLE: 2025-09-06T00:00:00+05:30

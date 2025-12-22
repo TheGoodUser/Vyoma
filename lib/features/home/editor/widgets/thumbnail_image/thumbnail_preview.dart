@@ -2,8 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:vyoma/features/editor/providers/article_content_provider.dart';
-import 'package:vyoma/features/editor/widgets/box_title.dart';
+import 'package:vyoma/features/home/editor/providers/article_content_provider.dart';
 
 class ThumbnailPreview extends StatelessWidget {
   final String imageUrl;

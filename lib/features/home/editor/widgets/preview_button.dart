@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 import 'package:provider/provider.dart';
-import 'package:vyoma/features/editor/providers/data_converter_provider.dart';
-import 'package:vyoma/features/editor/screens/preview_screen.dart';
+import 'package:vyoma/features/home/editor/providers/data_converter_provider.dart';
+import 'package:vyoma/features/home/editor/screens/preview_screen.dart';
 
 class PreviewButton extends StatelessWidget {
   final QuillController quillController;

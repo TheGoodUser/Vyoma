@@ -3,8 +3,8 @@ import 'package:provider/provider.dart';
 import 'package:vyoma/core/constants/enums/article_category_enum.dart';
 import 'package:vyoma/core/constants/strings.dart';
 import 'package:vyoma/core/extensions/string_extension.dart';
-import 'package:vyoma/features/editor/providers/article_content_provider.dart';
-import 'package:vyoma/features/editor/widgets/box_title.dart';
+import 'package:vyoma/features/home/editor/providers/article_content_provider.dart';
+import 'package:vyoma/features/home/editor/widgets/box_title.dart';
 
 class ArticleCategory extends StatelessWidget {
   const ArticleCategory({super.key});

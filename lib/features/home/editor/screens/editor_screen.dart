@@ -3,18 +3,18 @@ import 'package:flutter_quill/flutter_quill.dart';
 import 'package:provider/provider.dart';
 import 'package:vyoma/core/constants/strings.dart';
 import 'package:vyoma/core/widgets/custom_snack_bar.dart';
-import 'package:vyoma/features/editor/models/article.dart';
-import 'package:vyoma/features/editor/providers/providers.dart';
-import 'package:vyoma/features/editor/widgets/article_category.dart';
-import 'package:vyoma/features/editor/widgets/author_details.dart';
-import 'package:vyoma/features/editor/widgets/datetime_selection.dart';
-import 'package:vyoma/features/editor/widgets/editor_title.dart';
-import 'package:vyoma/features/editor/widgets/editor_toolbar.dart';
-import 'package:vyoma/features/editor/widgets/editor_view.dart';
-import 'package:vyoma/features/editor/widgets/event_location.dart';
-import 'package:vyoma/features/editor/widgets/exclusive_tile.dart';
-import 'package:vyoma/features/editor/widgets/preview_button.dart';
-import 'package:vyoma/features/editor/widgets/thumbnail_image/thumbnail_image.dart';
+import 'package:vyoma/features/home/editor/models/article.dart';
+import 'package:vyoma/features/home/editor/providers/providers.dart';
+import 'package:vyoma/features/home/editor/widgets/article_category.dart';
+import 'package:vyoma/features/home/editor/widgets/author_details.dart';
+import 'package:vyoma/features/home/editor/widgets/datetime_selection.dart';
+import 'package:vyoma/features/home/editor/widgets/editor_title.dart';
+import 'package:vyoma/features/home/editor/widgets/editor_toolbar.dart';
+import 'package:vyoma/features/home/editor/widgets/editor_view.dart';
+import 'package:vyoma/features/home/editor/widgets/event_location.dart';
+import 'package:vyoma/features/home/editor/widgets/exclusive_tile.dart';
+import 'package:vyoma/features/home/editor/widgets/preview_button.dart';
+import 'package:vyoma/features/home/editor/widgets/thumbnail_image/thumbnail_image.dart';
 
 class EditorScreen extends StatefulWidget {
   final Map<String, dynamic> articleObject;
@@ -126,7 +126,7 @@ class _EditorScreenState extends State<EditorScreen> {
 
                   // exclusive content
                   ExclusiveStoryTile(),
-                  SizedBox(height: 30),
+                  SizedBox(height: 100),
                 ],
               );
             },

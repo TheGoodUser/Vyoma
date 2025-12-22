@@ -5,7 +5,7 @@ import 'package:pretty_json/pretty_json.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:vsc_quill_delta_to_html/vsc_quill_delta_to_html.dart';
 import 'package:vyoma/core/constants/strings.dart';
-import 'package:vyoma/features/editor/services/get_mime_type.dart';
+import 'package:vyoma/features/home/editor/services/get_mime_type.dart';
 
 Future<String> convertDeltaToHtml(
   List<Map<String, dynamic>> deltaContent,

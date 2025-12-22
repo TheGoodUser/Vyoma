@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:vyoma/core/constants/strings.dart';
 
 class AuthManager extends StatefulWidget {
   const AuthManager({super.key});
@@ -31,10 +32,10 @@ class _AuthManagerState extends State<AuthManager> {
           onPressed: () async {
             await _supabaseClient.auth.signInWithOAuth(
               OAuthProvider.google,
-              redirectTo: 'vyoma://login-callback',
+              redirectTo: AppStrings.redirectUri,
             );
           },
-          child: Text('Google SSO'),
+          child: Text('Google'),
         ),
       ),
     );

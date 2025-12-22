@@ -3,9 +3,9 @@ import 'package:provider/provider.dart';
 import 'package:vyoma/core/constants/strings.dart';
 import 'package:vyoma/core/widgets/circular_image.dart';
 import 'package:vyoma/core/widgets/custom_snack_bar.dart';
-import 'package:vyoma/features/editor/models/article.dart';
-import 'package:vyoma/features/editor/providers/article_content_provider.dart';
-import 'package:vyoma/features/editor/widgets/box_title.dart';
+import 'package:vyoma/features/home/editor/models/article.dart';
+import 'package:vyoma/features/home/editor/providers/article_content_provider.dart';
+import 'package:vyoma/features/home/editor/widgets/box_title.dart';
 
 class AuthorDetails extends StatefulWidget {
   const AuthorDetails({super.key});

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:vyoma/features/editor/models/article.dart';
+import 'package:vyoma/features/home/editor/models/article.dart';
 
 /// [ArticleContentProvider] This holds the state management of articles.
 class ArticleContentProvider extends ChangeNotifier {

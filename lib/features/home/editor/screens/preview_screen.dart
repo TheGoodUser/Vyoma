@@ -3,15 +3,15 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:vyoma/core/constants/strings.dart';
 
-import 'package:vyoma/features/editor/providers/article_content_provider.dart';
-import 'package:vyoma/features/editor/providers/data_converter_provider.dart';
-import 'package:vyoma/features/editor/widgets/ai_summary_card.dart';
-import 'package:vyoma/features/editor/widgets/preview_screen/datetime_widget.dart';
-import 'package:vyoma/features/editor/widgets/preview_screen/ps_author_details.dart';
-import 'package:vyoma/features/editor/widgets/preview_screen/ps_thumbnail_image.dart';
-import 'package:vyoma/features/editor/widgets/preview_screen/time_and_controls.dart';
-import 'package:vyoma/features/editor/widgets/preview_screen/translate_button.dart';
-import 'package:vyoma/features/editor/widgets/publish_button.dart';
+import 'package:vyoma/features/home/editor/providers/article_content_provider.dart';
+import 'package:vyoma/features/home/editor/providers/data_converter_provider.dart';
+import 'package:vyoma/features/home/editor/widgets/ai_summary_card.dart';
+import 'package:vyoma/features/home/editor/widgets/preview_screen/datetime_widget.dart';
+import 'package:vyoma/features/home/editor/widgets/preview_screen/ps_author_details.dart';
+import 'package:vyoma/features/home/editor/widgets/preview_screen/ps_thumbnail_image.dart';
+import 'package:vyoma/features/home/editor/widgets/preview_screen/time_and_controls.dart';
+import 'package:vyoma/features/home/editor/widgets/preview_screen/translate_button.dart';
+import 'package:vyoma/features/home/editor/widgets/publish_button.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 class PreviewScreen extends StatefulWidget {

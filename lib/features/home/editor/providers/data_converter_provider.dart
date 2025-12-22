@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:vyoma/features/editor/services/delta_to_html_converter.dart';
-import 'package:vyoma/features/editor/services/html_to_delta_converter.dart';
+import 'package:vyoma/features/home/editor/services/delta_to_html_converter.dart';
+import 'package:vyoma/features/home/editor/services/html_to_delta_converter.dart';
 
 class DataConverterProvider extends ChangeNotifier {
   /// Delta Json format

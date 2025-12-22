@@ -2,8 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
-import 'package:vyoma/core/constants/strings.dart';
-import 'package:vyoma/features/editor/widgets/video_player/controls_overlay.dart';
+import 'package:vyoma/features/home/editor/widgets/video_player/controls_overlay.dart';
 
 class VideoPlayerWidget extends StatefulWidget {
   final String src;

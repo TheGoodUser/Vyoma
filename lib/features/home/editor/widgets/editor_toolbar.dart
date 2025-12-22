@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 import 'package:provider/provider.dart';
 import 'package:vyoma/core/constants/enums/file_type.dart';
-import 'package:vyoma/features/editor/providers/providers.dart';
-import 'package:vyoma/features/editor/services/insert_file.dart';
+import 'package:vyoma/features/home/editor/providers/providers.dart';
+import 'package:vyoma/features/home/editor/services/insert_file.dart';
 
 class EditorToolbar extends StatefulWidget {
   final QuillController quillController;

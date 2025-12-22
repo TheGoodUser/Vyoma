@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
+
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 import 'package:provider/provider.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+
 import 'package:vyoma/core/services/api_services.dart';
-import 'package:vyoma/features/editor/providers/providers.dart';
-import 'package:vyoma/features/editor/screens/editor_screen.dart';
+import 'package:vyoma/features/auth/screens/auth_manager.dart';
+import 'package:vyoma/features/home/editor/providers/providers.dart';
+import 'package:vyoma/features/home/editor/screens/editor_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -109,7 +112,8 @@ class MyApp extends StatelessWidget {
           dividerTheme: DividerThemeData(color: Colors.black),
           useMaterial3: true,
         ),
-        home: EditorScreen(articleObject: _articleObj0),
+        // home: EditorScreen(articleObject: _articleObj),
+        home: AuthManager(),
       ),
     );
   }

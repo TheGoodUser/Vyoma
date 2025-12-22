@@ -5,10 +5,9 @@ import 'package:flutter_quill/flutter_quill.dart';
 import 'package:flutter_quill_extensions/flutter_quill_extensions.dart';
 import 'package:provider/provider.dart';
 import 'package:vyoma/core/constants/strings.dart';
-import 'package:vyoma/core/utils/audio_embed.dart';
-import 'package:vyoma/features/editor/providers/providers.dart';
-import 'package:vyoma/features/editor/widgets/box_title.dart';
-import 'package:vyoma/features/editor/widgets/video_player/video_player.dart';
+import 'package:vyoma/features/home/editor/providers/providers.dart';
+import 'package:vyoma/features/home/editor/widgets/box_title.dart';
+import 'package:vyoma/features/home/editor/widgets/video_player/video_player.dart';
 
 class EditorView extends StatefulWidget {
   final QuillController quillController;
