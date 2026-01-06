@@ -1,6 +1,10 @@
+import 'dart:io';
+
 import 'package:file_picker/file_picker.dart';
-import 'package:permission_handler/permission_handler.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:permission_handler/permission_handler.dart';
+import 'package:vyoma/core/constants/strings.dart';
 
 class AppFilePicker {
   // now this class cannot be instantiated
@@ -30,8 +34,18 @@ class AppFilePicker {
       );
       if (pickedFile == null) return '';
 
-      String videoPath = pickedFile.path;
-      return videoPath;
+      final File file = File(pickedFile.path);
+      int fileSize = await file.length();
+
+      if (fileSize < AppStrings.maxSizeBytes) {
+        String videoPath = pickedFile.path;
+        return videoPath;
+      }
+      debugPrint(
+        'TOTAL SIZE: ${(fileSize / (1024 * 1024)).toStringAsFixed(2)} MB '
+            '|| '
+        'SIZE LIMIT: ${(AppStrings.maxSizeBytes / (1024 * 1024)).toStringAsFixed(2)}MB',
+      );
     }
     return '';
   }

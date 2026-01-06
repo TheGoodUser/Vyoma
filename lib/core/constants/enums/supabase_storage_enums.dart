@@ -1,0 +1,4 @@
+enum UserDetailsStorage {
+  profilePic,
+  channelLogo
+}

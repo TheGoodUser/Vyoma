@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:vyoma/features/home/editor/models/snack_bar_messages.dart';
+import 'package:vyoma/features/home/pages/editor/models/snack_bar_messages.dart';
 
 class CustomSnackBar {
   static SnackBar inform({required SnackBarMessages snackBarMessages}) {
@@ -96,8 +96,9 @@ class CustomSnackBar {
       ),
       margin: EdgeInsets.all(15),
       padding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-      duration: snackBarMessages.duration ?? Duration(seconds: 0),
+      duration: Duration(seconds: 3),
       elevation: 0,
+
       action: snackBarMessages.actionButtonLabel != null
           ? SnackBarAction(
               label: snackBarMessages.actionButtonLabel!,

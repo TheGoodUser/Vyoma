@@ -18,5 +18,4 @@ void main() {
     asd += "$element<br><br>";
   }
 
-  print(asd);
 }

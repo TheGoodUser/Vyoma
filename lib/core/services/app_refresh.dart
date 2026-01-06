@@ -1,0 +1,31 @@
+import 'package:flutter/cupertino.dart';
+import 'package:provider/provider.dart';
+import 'package:vyoma/features/home/pages/dashboard/providers/article_filter_provider.dart';
+import 'package:vyoma/features/home/pages/dashboard/providers/articles_by_filter_provider.dart';
+import 'package:vyoma/features/home/pages/dashboard/providers/latest_article_provider.dart';
+import 'package:vyoma/features/onboard/providers/acc_details_mgmt_provider.dart';
+
+/// On app refresh
+class AppRefresh {
+  AppRefresh._();
+
+  static Future<void> refresh(BuildContext context) async {
+    final accProvider = context.read<AccDetailsMgmtProvider>();
+    final filterProv = context.read<ArticleFilterProvider>();
+    final latestArticleProvider = context.read<LatestArticleProvider>();
+    final articleByFilterProvider = context.read<ArticlesByFilterProvider>();
+
+    // set account details
+    await accProvider.downloadData();
+
+    /// initialize article stream via channelId
+    final channelId = accProvider.channelId;
+    latestArticleProvider.initializeArticleStream(channelId);
+
+    /// set articles by filter
+    await articleByFilterProvider.initialize(
+      category: filterProv.category,
+      channelId: channelId,
+    );
+  }
+}
