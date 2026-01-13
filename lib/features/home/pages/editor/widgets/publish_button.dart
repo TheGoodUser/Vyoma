@@ -73,11 +73,11 @@ class PublishButton extends StatelessWidget {
           // go the dashboard
           navProvider.updateIndex(0);
 
-          if(context.mounted) {
-          // This pops the Dialog
+          if (context.mounted) {
+            // This pops the Dialog
             Navigator.of(context, rootNavigator: true).pop();
             // This pops the Editor
-            // Navigator.of(context).pop();
+            Navigator.of(context).pop();
           }
         }
       },

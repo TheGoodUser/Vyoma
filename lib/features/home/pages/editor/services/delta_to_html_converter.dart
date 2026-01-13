@@ -1,6 +1,6 @@
-
 import 'package:vsc_quill_delta_to_html/vsc_quill_delta_to_html.dart';
 import 'package:vyoma/core/constants/strings.dart';
+import 'package:vyoma/core/services/network_url_validator.dart';
 
 Future<String> convertDeltaToHtml(
   List<Map<String, dynamic>> deltaContent,
@@ -11,15 +11,18 @@ Future<String> convertDeltaToHtml(
   );
 
   converter.beforeRender = (GroupType groupType, TDataGroup data) {
-    // blockquote
     if (groupType == GroupType.block && data is BlockGroup) {
-      // CUSTOM FORMATTED QUOTES
-      String value = data.ops.first.insert.value.toString();
-      if (value.contains("http") || value.contains("supabase")) {
-        String newValue = '<img src=$value  alt="Image"/>';
-        return AppStrings.quotesHtmlCode(newValue);
+      final op = data.op;
+      if (op.attributes.align != null) {
+      } else {
+        // CUSTOM FORMATTED QUOTES
+        String value = data.ops.first.insert.value.toString();
+        if (isNetworkUrl(value)) {
+          String newValue = '<img src=$value  alt="Image"/>';
+          return AppStrings.quotesHtmlCode(newValue);
+        }
+        return AppStrings.quotesHtmlCode(value);
       }
-      return AppStrings.quotesHtmlCode(value);
     }
 
     // inline groups (images + texts)
@@ -28,7 +31,8 @@ Future<String> convertDeltaToHtml(
         final dataMap = op.insert;
         final value = dataMap.value.toString().trim();
 
-        if (dataMap.type == DataType.image && value.isNotEmpty) { // Image
+        if (dataMap.type == DataType.image && value.isNotEmpty) {
+          // Image
           String imgSrc = dataMap.value;
           return '<img src=$imgSrc alt="Article Image" style="width:100%; border-radius: 8px; />';
         }
@@ -44,16 +48,29 @@ Future<String> convertDeltaToHtml(
     return null;
   };
 
+  converter.afterRender = (GroupType groupType, String html) {
+    if (groupType != GroupType.block) return html;
+    if (html.contains('text-align:')) {
+      return '<br>$html';
+    }
+    return html;
+  };
+
   final html = converter.convert();
   return html;
 }
 
 final _converterOptions = ConverterOptions(
   sanitizerOptions: OpAttributeSanitizerOptions(allow8DigitHexColors: true),
-  multiLineBlockquote: false,
+  multiLineBlockquote: true,
   converterOptions: OpConverterOptions(
     paragraphTag: '',
     inlineStyles: InlineStyles({
+      'align': InlineStyleType(
+        fn: (value, op) {
+          return 'text-align: ${value.toLowerCase()}';
+        },
+      ),
       'color': InlineStyleType(
         fn: (value, op) {
           final colorWithoutAlpha = value.length == 9

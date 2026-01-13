@@ -71,6 +71,7 @@ class _EditorToolbarState extends State<EditorToolbar> {
                   showIndent: false,
                   showBackgroundColorButton: false,
                   showStrikeThrough: false,
+                  showAlignmentButtons: true
                 ),
               ),
             ),

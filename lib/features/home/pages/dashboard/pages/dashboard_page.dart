@@ -31,13 +31,13 @@ class _DashboardPageState extends State<DashboardPage> {
 
   @override
   Widget build(BuildContext context) {
-    return RefreshIndicator(
-      onRefresh: () async {
-        await AppRefresh.refresh(context);
-      },
-      child: Container(
-        decoration: BoxDecoration(color: Colors.grey.shade300),
-        child: SafeArea(
+    return SafeArea(
+      child: RefreshIndicator(
+        onRefresh: () async {
+          await AppRefresh.refresh(context);
+        },
+        child: Container(
+          decoration: BoxDecoration(color: Colors.grey.shade300),
           child: Padding(
             padding: EdgeInsets.fromLTRB(8, 20, 8, 0),
             child: ListView(

@@ -48,6 +48,7 @@ List<Map<String, dynamic>> convertHtmlToDelta(List<String> htmlList) {
       bool inBlockquote = false,
       String? listType,
       int? headerLevel,
+      String? align,
     }) {
       if (node is dom.Text) {
         String text = node.text.replaceAll(RegExp(r'\s+'), ' ');
@@ -78,11 +79,21 @@ List<Map<String, dynamic>> convertHtmlToDelta(List<String> htmlList) {
         }
 
         final style = node.attributes['style'] ?? '';
+        String? currentAlign = align;
         if (style.isNotEmpty) {
           final colorMatch = RegExp(r'color:\s*([^;]+)').firstMatch(style);
           if (colorMatch != null) {
             attrs['color'] = colorMatch.group(1)!.trim().replaceAll(';', '');
           }
+
+          final alignMatch = RegExp(r'text-align:\s*([^;]+)').firstMatch(style);
+          if (alignMatch != null) {
+            final alignValue = alignMatch.group(1)!.trim().replaceAll(';', '');
+            if (['left', 'center', 'right', 'justify'].contains(alignValue)) {
+              currentAlign = alignValue;
+            }
+          }
+
           final sizeMatch = RegExp(r'font-size:\s*([^;]+)').firstMatch(style);
           if (sizeMatch != null) {
             final sizeStr = sizeMatch.group(1)!.trim().replaceAll(';', '');
@@ -106,6 +117,7 @@ List<Map<String, dynamic>> convertHtmlToDelta(List<String> htmlList) {
           if (inBlockquote) lineAttrs['blockquote'] = true;
           if (listType != null) lineAttrs['list'] = listType;
           if (headerLevel != null) lineAttrs['header'] = headerLevel;
+          if (currentAlign != null) lineAttrs['align'] = currentAlign;
           addOperation('\n', lineAttrs.isNotEmpty ? lineAttrs : null);
           return;
         }
@@ -138,9 +150,12 @@ List<Map<String, dynamic>> convertHtmlToDelta(List<String> htmlList) {
         if (tagName == 'blockquote' || tagName == 'quotes') {
           ensureNewLine();
           for (final child in node.nodes) {
-            processNode(child, attrs, inBlockquote: true);
+            processNode(child, attrs, inBlockquote: true, align: currentAlign);
           }
-          ensureNewLine({'blockquote': true});
+          ensureNewLine({
+            'blockquote': true,
+            if (currentAlign != null) 'align': currentAlign,
+          });
           return;
         }
 
@@ -149,11 +164,17 @@ List<Map<String, dynamic>> convertHtmlToDelta(List<String> htmlList) {
           if (level != null && level >= 1 && level <= 6) {
             ensureNewLine();
             for (final child in node.nodes) {
-              processNode(child, attrs, inBlockquote: inBlockquote);
+              processNode(
+                child,
+                attrs,
+                inBlockquote: inBlockquote,
+                align: currentAlign,
+              );
             }
             ensureNewLine({
               'header': level,
               if (inBlockquote) 'blockquote': true,
+              if (currentAlign != null) 'align': currentAlign,
             });
             return;
           }
@@ -165,11 +186,17 @@ List<Map<String, dynamic>> convertHtmlToDelta(List<String> htmlList) {
           for (final child in node.children) {
             if (child.localName == 'li') {
               for (final liChild in child.nodes) {
-                processNode(liChild, attrs, inBlockquote: inBlockquote);
+                processNode(
+                  liChild,
+                  attrs,
+                  inBlockquote: inBlockquote,
+                  align: currentAlign,
+                );
               }
               ensureNewLine({
                 'list': type,
                 if (inBlockquote) 'blockquote': true,
+                if (currentAlign != null) 'align': currentAlign,
               });
             }
           }
@@ -179,7 +206,10 @@ List<Map<String, dynamic>> convertHtmlToDelta(List<String> htmlList) {
         if (tagName == 'pre' || tagName == 'code') {
           ensureNewLine();
           addOperation(node.text);
-          ensureNewLine({'code-block': true});
+          ensureNewLine({
+            'code-block': true,
+            if (currentAlign != null) 'align': currentAlign,
+          });
           return;
         }
 
@@ -191,17 +221,28 @@ List<Map<String, dynamic>> convertHtmlToDelta(List<String> htmlList) {
           }
 
           for (final child in node.nodes) {
-            processNode(child, attrs, inBlockquote: inBlockquote);
+            processNode(
+              child,
+              attrs,
+              inBlockquote: inBlockquote,
+              align: currentAlign,
+            );
           }
 
           final lineAttrs = <String, dynamic>{};
           if (inBlockquote) lineAttrs['blockquote'] = true;
+          if (currentAlign != null) lineAttrs['align'] = currentAlign;
           ensureNewLine(lineAttrs.isNotEmpty ? lineAttrs : null);
           return;
         }
 
         for (final child in node.nodes) {
-          processNode(child, attrs, inBlockquote: inBlockquote);
+          processNode(
+            child,
+            attrs,
+            inBlockquote: inBlockquote,
+            align: currentAlign,
+          );
         }
       }
     }
