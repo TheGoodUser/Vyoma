@@ -246,15 +246,17 @@ class _ArticleCardState extends State<ArticleCard> {
                                   }
                                 },
                                 iconAlignment: IconAlignment.end,
-                                label: Text(
-                                  provider.isLoading ? "Removing" : "Remove",
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .headlineMedium
-                                      ?.copyWith(
-                                        color: Colors.white,
-                                        fontSize: 15,
-                                      ),
+                                label: FittedBox(
+                                  child: Text(
+                                    provider.isLoading ? "Removing" : "Remove",
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .headlineMedium
+                                        ?.copyWith(
+                                          color: Colors.white,
+                                          fontSize: 15,
+                                        ),
+                                  ),
                                 ),
                                 icon: provider.isLoading
                                     ? SizedBox(
@@ -297,7 +299,8 @@ class _ArticleCardState extends State<ArticleCard> {
                                   acProvider.hasWebUrl)
                               ? () async {
                                   // BASE URL
-                                  final baseUrl = acProvider.channelWebUrl!;
+                                  final baseUrl =
+                                      acProvider.details.channelUrl!;
                                   // ARTICLE URL
                                   final articleUrl =
                                       '${article!.location}/${article.category}/${article.slug}';
@@ -322,13 +325,15 @@ class _ArticleCardState extends State<ArticleCard> {
                                 }
                               : null,
                           iconAlignment: IconAlignment.end,
-                          label: Text(
-                            isUrlCopied ? "Copied" : "Share",
-                            style: Theme.of(context).textTheme.headlineMedium
-                                ?.copyWith(
-                                  color: Colors.blueGrey.shade700,
-                                  fontSize: 15,
-                                ),
+                          label: FittedBox(
+                            child: Text(
+                              isUrlCopied ? "Copied" : "Share",
+                              style: Theme.of(context).textTheme.headlineMedium
+                                  ?.copyWith(
+                                    color: Colors.blueGrey.shade700,
+                                    fontSize: 15,
+                                  ),
+                            ),
                           ),
                           icon: Icon(isUrlCopied ? Icons.done_all : Icons.copy),
                         ),
@@ -346,10 +351,12 @@ class _ArticleCardState extends State<ArticleCard> {
                           horizontal: 10,
                           vertical: 4,
                         ),
-                        child: Text(
-                          article.category ?? "NA",
-                          style: Theme.of(context).textTheme.headlineMedium
-                              ?.copyWith(color: Colors.black, fontSize: 15),
+                        child: FittedBox(
+                          child: Text(
+                            article.category ?? "NA",
+                            style: Theme.of(context).textTheme.headlineMedium
+                                ?.copyWith(color: Colors.black, fontSize: 15),
+                          ),
                         ),
                       ),
                     ],

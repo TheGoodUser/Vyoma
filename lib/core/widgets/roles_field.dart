@@ -6,7 +6,8 @@ import 'package:vyoma/core/widgets/box_title.dart';
 import 'package:vyoma/features/onboard/providers/acc_details_mgmt_provider.dart';
 
 class RolesField extends StatelessWidget {
-  const RolesField({super.key});
+  final FormFieldState field;
+  const RolesField({super.key, required this.field});
 
   @override
   Widget build(BuildContext context) {
@@ -47,7 +48,7 @@ class RolesField extends StatelessWidget {
           ),
           dropdownMenuEntries: NewsRole.values.map((role) {
             Color? color;
-            if (provider.role.displayName.toLowerCase() ==
+            if (provider.details.role?.toLowerCase() ==
                 role.displayName.toLowerCase()) {
               color = Colors.pink;
             }
@@ -83,7 +84,14 @@ class RolesField extends StatelessWidget {
               color: Colors.greenAccent,
             ),
             child: Text(
-              provider.role.displayName.toTitle(),
+              provider.details.role != null ?
+              NewsRole.values
+                  .firstWhere(
+                    (role) =>
+                        role.name.toLowerCase() ==
+                        provider.details.role?.toLowerCase(),
+                  )
+                  .displayName : "Select your role",
               style: Theme.of(
                 context,
               ).textTheme.headlineSmall!.copyWith(fontSize: 15),
@@ -95,8 +103,9 @@ class RolesField extends StatelessWidget {
               (role) => role.name.toLowerCase() == roleName?.toLowerCase(),
               orElse: () => NewsRole.publisher,
             );
-            provider.setRole(newsRole);
+            provider.details.role = newsRole.name;
             provider.notify();
+            field.didChange(newsRole.name);
           },
         ),
       ],

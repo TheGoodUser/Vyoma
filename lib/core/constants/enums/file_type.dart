@@ -14,6 +14,7 @@ enum FileType {
     } else if (value.contains('iframe')) {
       type = FileType.video;
     } else {
+      // TODO: This else case cannot be ignored easily (TGU)
       type = FileType.audio;
     }
 

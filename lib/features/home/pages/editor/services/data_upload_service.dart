@@ -1,11 +1,13 @@
 import 'dart:io';
 
-import 'package:flutter/cupertino.dart';
 import 'package:html/dom.dart' as dom;
 import 'package:html/parser.dart' show parse;
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:uuid/uuid.dart';
+import 'package:vyoma/core/services/image_resizer.dart';
+import 'package:vyoma/core/services/image_water_marker.dart';
 import 'package:vyoma/core/services/network_url_validator.dart';
+import 'package:vyoma/core/services/video_water_marker.dart';
 import 'package:vyoma/features/home/pages/editor/services/get_file_extension.dart';
 import 'package:vyoma/features/home/pages/editor/services/get_mime_type.dart';
 
@@ -36,35 +38,37 @@ class ArticleUploadService {
     // Iterate through every top-level node (tags or plain text)
     for (var node in body.nodes) {
       if (node is dom.Element) {
-        final String tagName = node.localName ?? '';
-        String? src = node.attributes['src'];
         final String rawTag = node.outerHtml;
 
-        // video with source
-        if (tagName == 'video' && src == null) {
-          final sourceElement = node.querySelector('source');
-          if (sourceElement != null) {
-            src = sourceElement.attributes['src'];
-          }
-        }
+        // Check if the node itself is a media element or contains one
+        dom.Element? mediaElement;
+        const mediaTags = ['img', 'video', 'audio', 'iframe'];
 
-        // audio with source
-        if (tagName == 'audio' && src == null) {
-          final sourceElement = node.querySelector('source');
-          if (sourceElement != null) {
-            src = sourceElement.attributes['src'];
-          }
-        }
-
-        if ((tagName == 'img' ||
-                tagName == 'video' ||
-                tagName == 'audio' ||
-                tagName == 'iframe') &&
-            src != null) {
-          result.add({rawTag: src});
+        if (mediaTags.contains(node.localName)) {
+          mediaElement = node;
         } else {
-          result.add({rawTag: null});
+          // Look for nested media elements
+          mediaElement = node.querySelector(mediaTags.join(', '));
         }
+
+        if (mediaElement != null) {
+          final String mediaTagName = mediaElement.localName ?? '';
+          String? src = mediaElement.attributes['src'];
+
+          // Handle video/audio with nested <source> tags
+          if (src == null &&
+              (mediaTagName == 'video' || mediaTagName == 'audio')) {
+            src = mediaElement.querySelector('source')?.attributes['src'];
+          }
+
+          if (src != null) {
+            result.add({rawTag: src});
+            continue;
+          }
+        }
+
+        // Default case: no media found or no src
+        result.add({rawTag: null});
       } else if (node.nodeType == dom.Node.TEXT_NODE) {
         final text = node.text?.trim() ?? '';
         if (text.isNotEmpty) {
@@ -75,11 +79,12 @@ class ArticleUploadService {
     return result;
   }
 
-  /// Supabase Storage URLs
-  static Future<String> _retrieveStorageUrl(
+  /// get Water marked image URLs
+  static Future<String> _getWatermarkedFileUrl(
     String channelId,
     String articleId,
     String mediaPath,
+    String channelName,
     FileType type, {
     String? fileName,
   }) async {
@@ -95,20 +100,75 @@ class ArticleUploadService {
 
     final bucketObj = _supabase.storage.from(_articlesBucket);
 
+    final mime = getMimeType(getFileExtension(mediaPath));
+
     final file = File(mediaPath);
     if (!await file.exists()) {
       throw Exception("File doesn't exists: $mediaPath");
     }
 
-    final mime = getMimeType(getFileExtension(mediaPath));
-    await bucketObj.upload(
-      path,
-      file,
-      fileOptions: FileOptions(upsert: true, contentType: mime),
-    );
+    if (type == FileType.image) {
+      final byteData = await file.readAsBytes();
+      final originalBytes = byteData.buffer.asUint8List();
 
-    // get public url
-    return bucketObj.getPublicUrl(path);
+      /// RESIZE IMAGE (DIMENSION + SIZE)
+      final processedBytes = await ImageConversion.start(
+        originalBytes: originalBytes,
+      );
+
+      /// WATERMARKING IMAGES
+      final byteArray = await ImageWaterMarker.start(
+        originalImageBytes: processedBytes,
+        watermarkText: channelName.toUpperCase(),
+        opacity: 0.3,
+        fontSize: 30,
+        rotationDegrees: 30,
+        repeat: true,
+        repeatSpacing: 300,
+      );
+
+      if (byteArray != null) {
+        await bucketObj.uploadBinary(
+          path,
+          byteArray,
+          fileOptions: FileOptions(upsert: true, contentType: mime),
+        );
+      } else {
+        throw Exception(
+          "DATA_UPLOAD_SERVICE: IMG WM BYTEARRAY FOUND TO BE NULL",
+        );
+      }
+
+      // get public url
+      return bucketObj.getPublicUrl(path);
+    } else if (type == FileType.video) {
+      final newWmVideoFile = await VideoWaterMarker.start(
+        inputVideoPath: mediaPath,
+        watermarkText: channelName,
+      );
+
+      if (newWmVideoFile != null) {
+        await bucketObj.upload(
+          path,
+          newWmVideoFile,
+          fileOptions: FileOptions(upsert: true, contentType: mime),
+        );
+        // get public url
+        return bucketObj.getPublicUrl(path);
+      } else {
+        throw Exception(
+          "DATA_UPLOAD_SERVICE: VIDEO WM NEW_WM_VIDEO_FILE FOUND TO BE NULL",
+        );
+      }
+    } else {
+      await bucketObj.upload(
+        path,
+        file,
+        fileOptions: FileOptions(upsert: true, contentType: mime),
+      );
+      // get public url
+      return bucketObj.getPublicUrl(path);
+    }
   }
 
   /// [USE]: Upserts the thumbnail or cover image in storage
@@ -118,6 +178,7 @@ class ArticleUploadService {
     required String channelId,
     required String articleId,
     required String htmlContent,
+    required String channelName,
   }) async {
     if (htmlContent.isEmpty) return [];
 
@@ -134,18 +195,14 @@ class ArticleUploadService {
         // already a network url
         if (isNetworkUrl(path)) return tag;
 
-        try {
-          final networkUrl = await _retrieveStorageUrl(
-            channelId,
-            articleId,
-            path,
-            FileType.typeOf(tag),
-          );
-          return tag.replaceAll(path, networkUrl);
-        } catch (e) {
-          debugPrint("Error retrieving storage URL for $path: $e");
-          return tag;
-        }
+        final networkUrl = await _getWatermarkedFileUrl(
+          channelId,
+          articleId,
+          path,
+          channelName,
+          FileType.typeOf(tag),
+        );
+        return tag.replaceAll(path, networkUrl);
       }).toList(),
     );
   }
@@ -156,15 +213,17 @@ class ArticleUploadService {
     required String channelId,
     required String articleId,
     required String coverImagePath,
+    required String channelName,
   }) async {
     final id = _currentUserId();
     if (id == null) return '';
 
     if (!isNetworkUrl(coverImagePath)) {
-      final networkUrl = await _retrieveStorageUrl(
+      final networkUrl = await _getWatermarkedFileUrl(
         channelId,
         articleId,
         coverImagePath,
+        channelName,
         FileType.image,
         fileName: 'thumbnail',
       );

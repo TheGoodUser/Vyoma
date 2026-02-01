@@ -16,7 +16,7 @@ class _ChannelNameFieldState extends State<ChannelNameField> {
   @override
   void initState() {
     super.initState();
-    final channelName = context.read<AccDetailsMgmtProvider>().channelName;
+    final channelName = context.read<AccDetailsMgmtProvider>().details.channelName;
     _channelNameController = TextEditingController(text: channelName);
   }
 
@@ -54,7 +54,7 @@ class _ChannelNameFieldState extends State<ChannelNameField> {
             FocusManager.instance.primaryFocus?.unfocus();
           },
           onChanged: (value) {
-            provider.setChannelName(value);
+            provider.details.channelName = value;
           },
           validator: (value) {
             if (value != null && value.isEmpty) {

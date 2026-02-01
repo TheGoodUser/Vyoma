@@ -15,6 +15,7 @@ class ThumbnailSelectView extends StatefulWidget {
 class _ThumbnailSelectViewState extends State<ThumbnailSelectView> {
   @override
   Widget build(BuildContext context) {
+    final provider = context.read<ArticleContentProvider>();
     return DottedBorder(
       options: RoundedRectDottedBorderOptions(
         radius: Radius.circular(5),
@@ -34,15 +35,9 @@ class _ThumbnailSelectViewState extends State<ThumbnailSelectView> {
             GestureDetector(
               onTap: () async {
                 final String image = await AppFilePicker.insertImage();
-                if (image.isNotEmpty) {
-                  if (context.mounted) {
-                    final provider = context.read<ArticleContentProvider>();
-                    final articleModel = provider.article;
-                    if (articleModel != null) {
-                      provider.article!.thumbnailImage = image;
-                      provider.notify();
-                    }
-                  }
+                if (image.isNotEmpty && context.mounted) {
+                  provider.article!.thumbnailImage = image;
+                  provider.notify();
                 }
               },
               child: Container(

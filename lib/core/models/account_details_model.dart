@@ -14,6 +14,9 @@ class AccountDetailsModel {
   String? channelUrl;
   Map<String, dynamic>? channelSocials;
   bool onBoardComplete = false;
+  String? dob;
+  String? bloodGroup;
+  String? registrationNo;
 
   AccountDetailsModel({
     this.id,
@@ -31,6 +34,9 @@ class AccountDetailsModel {
     this.channelUrl,
     this.channelSocials,
     this.onBoardComplete = false,
+    this.dob,
+    this.bloodGroup,
+    this.registrationNo,
   });
 
   AccountDetailsModel.fromJson(Map<String, dynamic> json) {
@@ -46,14 +52,17 @@ class AccountDetailsModel {
     channelName = json['channelName'];
     channelEmail = json['channelEmail'];
     channelLogo = json['channelLogo'];
-    channelUrl = json['channel_url'];
+    channelUrl = json['channelUrl'];
     channelSocials = json['channelSocials'];
     onBoardComplete = json['onBoardComplete'];
+    dob = json['dob'];
+    bloodGroup = json['bloodGroup'];
+    registrationNo = json['registrationNo'];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
-    data['id'] = id;
+    if (data['id'] != null) data['id'] = id;
     data['profileId'] = profileId;
     data['avatarUrl'] = avatarUrl;
     data['name'] = name;
@@ -65,9 +74,12 @@ class AccountDetailsModel {
     data['channelName'] = channelName;
     data['channelEmail'] = channelEmail;
     data['channelLogo'] = channelLogo;
-    data['channel_url'] = channelUrl;
+    data['channelUrl'] = channelUrl;
     data['channelSocials'] = channelSocials;
     data['onBoardComplete'] = onBoardComplete;
+    data['dob'] = dob;
+    data['bloodGroup'] = bloodGroup;
+    data['registrationNo'] = registrationNo;
     return data;
   }
 }

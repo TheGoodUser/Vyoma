@@ -13,29 +13,23 @@ class AuthorDetails extends StatelessWidget {
   Widget build(BuildContext context) {
     return Consumer2<ArticleContentProvider, AccDetailsMgmtProvider>(
       builder: (context, acProvider, accProvider, child) {
-        if (acProvider.hasArticle && accProvider.dataDownloaded && acProvider.article?.author != null) {
+        if (acProvider.hasArticle &&
+            accProvider.hasData &&
+            acProvider.article?.author != null) {
           final article = acProvider.article;
           return _wrapper(context, article!);
         } else {
-
-          if (accProvider.isDownloading) {
-            return Center(child: LinearProgressIndicator());
-          }
-
           if (accProvider.hasError) {
             return Center(child: Text(accProvider.error));
           }
 
-          if (accProvider.dataDownloaded) {
-            final article = ArticleModel(
-              authorImage: accProvider.profilePicPath,
-              author: accProvider.fullName,
-            );
-            return _wrapper(context, article);
-          }
+          final article = ArticleModel(
+            authorImage: accProvider.details.avatarUrl,
+            author: accProvider.details.name,
+          );
+          return _wrapper(context, article);
         }
 
-        return Center(child: LinearProgressIndicator());
       },
     );
   }

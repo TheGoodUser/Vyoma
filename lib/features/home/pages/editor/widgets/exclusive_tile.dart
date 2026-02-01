@@ -9,8 +9,7 @@ class ExclusiveStoryTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ref = context.watch<ArticleContentProvider>();
-    final articleObj = ref.article;
+    final provider = context.watch<ArticleContentProvider>();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -66,24 +65,23 @@ class ExclusiveStoryTile extends StatelessWidget {
               // Toggle switch
               GestureDetector(
                 onTap: () {
-                  if (articleObj != null) {
-                    articleObj.isExclusive = !(articleObj.isExclusive ?? true);
-                    ref.setArticle(articleObj);
-                  }
+                  provider.article!.isExclusive =
+                      !(provider.article!.isExclusive ?? true);
+                  provider.notify();
                 },
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 200),
                   width: 52,
                   height: 32,
                   decoration: BoxDecoration(
-                    color: articleObj?.isExclusive ?? false
+                    color: provider.article?.isExclusive ?? false
                         ? const Color(0xFFE91E8C)
                         : const Color(0xFFD1D1D1),
                     borderRadius: BorderRadius.circular(16),
                   ),
                   child: AnimatedAlign(
                     duration: const Duration(milliseconds: 200),
-                    alignment: articleObj?.isExclusive ?? false
+                    alignment: provider.article?.isExclusive ?? false
                         ? Alignment.centerRight
                         : Alignment.centerLeft,
                     child: Container(

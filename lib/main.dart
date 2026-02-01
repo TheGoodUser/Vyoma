@@ -9,6 +9,7 @@ import 'package:vyoma/features/auth/pages/auth_wrapper.dart';
 import 'package:vyoma/features/auth/providers/auth_labels_provider.dart';
 import 'package:vyoma/features/auth/providers/auth_provider.dart';
 import 'package:vyoma/features/home/pages/account/providers/app_reset_provider.dart';
+import 'package:vyoma/features/home/pages/account/providers/id_card_transfer_provider.dart';
 import 'package:vyoma/features/home/pages/dashboard/providers/article_by_id_provider.dart';
 import 'package:vyoma/features/home/pages/dashboard/providers/article_deletion_provider.dart';
 import 'package:vyoma/features/home/pages/dashboard/providers/article_filter_provider.dart';
@@ -81,6 +82,8 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (context) => NetConnValidatorProvider()),
         // Article Deletion Provider
         ChangeNotifierProvider(create: (context) => ArticleDeletionProvider()),
+        // Id Card Transfer Provider
+        ChangeNotifierProvider(create: (context) => IdCardTransferProvider()),
         // App Reset Provider
         ChangeNotifierProvider(create: (context) => AppResetProvider()),
       ],

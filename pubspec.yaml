@@ -37,7 +37,6 @@ dependencies:
   flutter_quill: ^11.5.0
   flutter_localization:
   vsc_quill_delta_to_html: ^1.0.5
-  flutter_quill_delta_from_html: ^1.5.3
   flutter_quill_extensions: ^11.0.0
   permission_handler: ^12.0.1
   provider: ^6.1.5+1
@@ -46,7 +45,6 @@ dependencies:
   image_picker: ^1.2.0
   webview_flutter: ^4.13.0
   file_picker: ^10.3.6
-  audioplayers: ^6.5.1
   video_player: ^2.10.1
   path_provider: ^2.1.5
   path:
@@ -57,6 +55,10 @@ dependencies:
   html: ^0.15.6
   share_plus: ^12.0.1
   flutter_launcher_icons: ^0.14.4
+  qr_flutter: ^4.1.0
+  watermark_kit: ^2.1.1
+  flutter_image_compress: ^2.4.0
+  image: ^4.7.2
 
 
 dev_dependencies:

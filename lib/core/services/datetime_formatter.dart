@@ -3,8 +3,12 @@ import 'package:intl/intl.dart';
 import 'package:vyoma/core/constants/strings.dart';
 
 class DatetimeFunctions {
-  /// [dateTimeFormatter] converts given [dateTime] in standard [AppStrings.dateParseFormat] or [AppStrings.dateTimeParseFormat] format
-  static String dateTimeFormatter({required String dateTime, String? customFormat}) {
+  /// [dateTimeFormatter] converts given [dateTime] in standard
+  /// [AppStrings.dateParseFormat] or [AppStrings.dateTimeParseFormat] format.
+  static String dateTimeFormatter({
+    required String dateTime,
+    String? customFormat,
+  }) {
     try {
       return DateFormat(
         customFormat ?? AppStrings.dateTimeFormat,

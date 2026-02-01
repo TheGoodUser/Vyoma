@@ -10,9 +10,8 @@ class DatetimeSelection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ref = context.watch<ArticleContentProvider>();
-    String? publishedDate = ref.article?.publishedDate;
-    final articleObj = ref.article;
+    final provider = context.watch<ArticleContentProvider>();
+    String? publishedDate = provider.article!.publishedDate;
     return GestureDetector(
       onTap: () async {
         DateTime? date = await showDatePicker(
@@ -30,20 +29,17 @@ class DatetimeSelection extends StatelessWidget {
         );
 
         if (date != null && context.mounted) {
-          if (articleObj != null) {
-            DateTime currentTime = DateTime.now();
-            // add current time
-            final dateTime = date.add(
-              Duration(
-                hours: currentTime.hour,
-                minutes: currentTime.minute,
-                seconds: currentTime.second,
-              ),
-            );
-            articleObj.publishedDate = dateTime.toIso8601String();
-            debugPrint(dateTime.toIso8601String());
-            ref.setArticle(articleObj);
-          }
+          DateTime currentTime = DateTime.now();
+          // add current time
+          final dateTime = date.add(
+            Duration(
+              hours: currentTime.hour,
+              minutes: currentTime.minute,
+              seconds: currentTime.second,
+            ),
+          );
+          provider.article!.publishedDate = dateTime.toIso8601String();
+          provider.notify();
         }
       },
       child: Column(
@@ -63,8 +59,8 @@ class DatetimeSelection extends StatelessWidget {
                 Text(
                   publishedDate != null
                       ? DatetimeFunctions.dateTimeFormatter(
-                    dateTime: publishedDate
-                  )
+                          dateTime: publishedDate,
+                        )
                       : "Select the dateline",
                   style: publishedDate != null
                       ? Theme.of(context).textTheme.labelMedium!.copyWith(

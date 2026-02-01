@@ -81,5 +81,5 @@ String hi2EngSlug(String sentence) {
 
   final slug = outputWords.join('-');
 
-  return slug.isNotEmpty ? slug : sentence;
+  return (slug.isNotEmpty ? slug : sentence).trim();
 }

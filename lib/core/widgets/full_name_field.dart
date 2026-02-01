@@ -11,13 +11,12 @@ class FullNameField extends StatefulWidget {
 }
 
 class _FullNameFieldState extends State<FullNameField> {
-
   late TextEditingController _fullNameController;
 
   @override
   void initState() {
     super.initState();
-    final initialName = context.read<AccDetailsMgmtProvider>().fullName;
+    final initialName = context.read<AccDetailsMgmtProvider>().details.name;
     _fullNameController = TextEditingController(text: initialName);
   }
 
@@ -36,18 +35,15 @@ class _FullNameFieldState extends State<FullNameField> {
         BoxTitle(title: 'Full Name'),
         TextFormField(
           decoration: InputDecoration(
-            prefixIcon: Icon(Icons.person, color: Colors.grey.shade500,),
+            prefixIcon: Icon(Icons.person, color: Colors.grey.shade500),
             hintText: 'Enter your full name',
             hintStyle: Theme.of(
               context,
             ).textTheme.headlineSmall!.copyWith(color: Colors.grey.shade500),
             focusedBorder: OutlineInputBorder(
-              borderSide: BorderSide(
-                color: Colors.brown,
-                width: 2
-              ),
-              borderRadius: BorderRadius.circular(15)
-            )
+              borderSide: BorderSide(color: Colors.brown, width: 2),
+              borderRadius: BorderRadius.circular(15),
+            ),
           ),
           maxLines: 1,
           controller: _fullNameController,
@@ -55,17 +51,17 @@ class _FullNameFieldState extends State<FullNameField> {
             FocusManager.instance.primaryFocus?.unfocus();
           },
           onChanged: (value) {
-            provider.setFullName(value);
+            provider.details.name = value;
           },
           validator: (value) {
-            if(value != null && value.isEmpty) {
+            if (value != null && value.isEmpty) {
               return "Name cannot be empty!";
             }
             return null;
           },
           style: Theme.of(context).textTheme.headlineMedium?.copyWith(
             fontSize: 20,
-            fontWeight: FontWeight.w600
+            fontWeight: FontWeight.w600,
           ),
           keyboardType: TextInputType.text,
         ),
@@ -73,4 +69,3 @@ class _FullNameFieldState extends State<FullNameField> {
     );
   }
 }
-

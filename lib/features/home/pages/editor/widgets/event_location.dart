@@ -48,11 +48,8 @@ class _EventLocationState extends State<EventLocation> {
           },
           onChanged: (value) {
             final provider = context.read<ArticleContentProvider>();
-            final articleModel = provider.article;
-            if (articleModel != null) {
-              articleModel.location = value;
-              provider.setArticle(articleModel);
-            }
+            provider.article!.location = value;
+            provider.notify();
           },
           style: Theme.of(context).textTheme.headlineLarge,
           keyboardType: TextInputType.text,

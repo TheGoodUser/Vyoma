@@ -22,11 +22,10 @@ class ChannelSocialsField extends StatelessWidget {
                   onTap: () {
                     final url = tec.text;
                     if (url.isNotEmpty) {
-                      final social = SocialsListEnum.fromUrl(url);
+                      final social = SocialsListEnum.fromUrl(url)?.displayName;
                       if (social != null) {
-                        final channelSocials = provider.channelSocials;
-                        channelSocials.addAll({social: url});
-                        provider.setChannelSocials(channelSocials);
+                        final channelSocials = provider.details.channelSocials;
+                        channelSocials?.addAll({social: url});
                       }
                       provider.notify();
                       tec.clear();
@@ -61,58 +60,68 @@ class ChannelSocialsField extends StatelessWidget {
               ),
               keyboardType: TextInputType.text,
             ),
-            const SizedBox(height: 20),
-            ...List.generate(provider.channelSocials.length, (index) {
-              final entry = provider.channelSocials.entries.toList()[index];
-              return Padding(
-                padding: const EdgeInsets.symmetric(vertical: 4.0),
-                child: Container(
-                  padding: EdgeInsets.symmetric(horizontal: 10, vertical: 12),
-                  width: double.infinity,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(15),
-                    border: Border.all(color: Colors.brown, width: 1.5),
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Container(
-                        padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                        decoration: BoxDecoration(
-                          color: Color(entry.key.brandColor),
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: Text(
-                          entry.key.displayName,
-                          style: Theme.of(context).textTheme.headlineSmall!
-                              .copyWith(color: Colors.white, fontSize: 14),
-                        ),
-                      ),
-                      GestureDetector(
-                        onTap: () {
-                          final channelSocials = provider.channelSocials;
-                          channelSocials.remove(entry.key);
-                          provider.setChannelSocials(channelSocials);
-                          provider.notify();
-                        },
-                        child: Container(
-                          padding: EdgeInsets.all(5),
+            const SizedBox(height: 15),
+            if (provider.details.channelSocials != null)
+              ...List.generate(provider.details.channelSocials!.length, (
+                index,
+              ) {
+                final social = SocialsListEnum.values.firstWhere(
+                  (element) =>
+                      element.displayName ==
+                      provider.details.channelSocials?.keys.toList()[index],
+                );
+                return Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 4.0),
+                  child: Container(
+                    padding: EdgeInsets.symmetric(horizontal: 10, vertical: 12),
+                    width: double.infinity,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(15),
+                      border: Border.all(color: Colors.brown, width: 1.5),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Container(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 5,
+                          ),
                           decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: Colors.redAccent.shade200,
+                            color: Color(social.brandColor),
+                            borderRadius: BorderRadius.circular(10),
                           ),
-                          child: Icon(
-                            Icons.clear,
-                            color: Colors.white,
-                            size: 18,
+                          child: Text(
+                            social.displayName,
+                            style: Theme.of(context).textTheme.headlineSmall!
+                                .copyWith(color: Colors.white, fontSize: 14),
                           ),
                         ),
-                      ),
-                    ],
+                        GestureDetector(
+                          onTap: () {
+                            provider.details.channelSocials!.remove(
+                              social.displayName,
+                            );
+                            provider.notify();
+                          },
+                          child: Container(
+                            padding: EdgeInsets.all(5),
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: Colors.redAccent.shade200,
+                            ),
+                            child: Icon(
+                              Icons.clear,
+                              color: Colors.white,
+                              size: 18,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-              );
-            }),
+                );
+              }),
           ],
         );
       },

@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:vsc_quill_delta_to_html/vsc_quill_delta_to_html.dart';
 import 'package:vyoma/core/constants/strings.dart';
 import 'package:vyoma/core/services/network_url_validator.dart';
@@ -13,8 +15,11 @@ Future<String> convertDeltaToHtml(
   converter.beforeRender = (GroupType groupType, TDataGroup data) {
     if (groupType == GroupType.block && data is BlockGroup) {
       final op = data.op;
+      // We only want to intercept blockquotes if they don't have special alignment
+      // or other attributes that the default renderer handles better.
       if (op.attributes.align != null) {
-      } else {
+        return null; // Let default renderer handle aligned blocks
+      } else if (op.attributes['blockquote'] == true) {
         // CUSTOM FORMATTED QUOTES
         String value = data.ops.first.insert.value.toString();
         if (isNetworkUrl(value)) {
@@ -34,7 +39,7 @@ Future<String> convertDeltaToHtml(
         if (dataMap.type == DataType.image && value.isNotEmpty) {
           // Image
           String imgSrc = dataMap.value;
-          return '<img src=$imgSrc alt="Article Image" style="width:100%; border-radius: 8px; />';
+          return '<img src=$imgSrc alt="Article Image" style="width:100%; border-radius: 8px;" />';
         }
         return null;
       }
@@ -48,11 +53,9 @@ Future<String> convertDeltaToHtml(
     return null;
   };
 
+  // Removed afterRender logic that was prepending <br> tags to aligned blocks.
+  // This prevents extra newlines from accumulating during round-trip conversions.
   converter.afterRender = (GroupType groupType, String html) {
-    if (groupType != GroupType.block) return html;
-    if (html.contains('text-align:')) {
-      return '<br>$html';
-    }
     return html;
   };
 
@@ -64,11 +67,11 @@ final _converterOptions = ConverterOptions(
   sanitizerOptions: OpAttributeSanitizerOptions(allow8DigitHexColors: true),
   multiLineBlockquote: true,
   converterOptions: OpConverterOptions(
-    paragraphTag: '',
+    paragraphTag: 'p',
     inlineStyles: InlineStyles({
       'align': InlineStyleType(
         fn: (value, op) {
-          return 'text-align: ${value.toLowerCase()}';
+          return 'text-align: ${value.toLowerCase()};';
         },
       ),
       'color': InlineStyleType(

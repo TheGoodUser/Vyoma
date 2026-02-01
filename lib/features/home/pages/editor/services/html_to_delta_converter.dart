@@ -113,6 +113,11 @@ List<Map<String, dynamic>> convertHtmlToDelta(List<String> htmlList) {
         }
 
         if (tagName == 'br') {
+          // If a <br> is at the very start of a fragment or follows another newline,
+          // and it's being added by your delta_to_html afterRender, it might be redundant.
+          // However, to keep your "2 br = 1 line gap" logic, we only skip if it's the very first op.
+          if (operations.isEmpty) return;
+
           final lineAttrs = <String, dynamic>{};
           if (inBlockquote) lineAttrs['blockquote'] = true;
           if (listType != null) lineAttrs['list'] = listType;
@@ -214,6 +219,8 @@ List<Map<String, dynamic>> convertHtmlToDelta(List<String> htmlList) {
         }
 
         if (['p', 'div'].contains(tagName)) {
+          // If the paragraph is the first thing in the list, we don't need a leading newline.
+          // Otherwise, ensure we are on a new line.
           if (operations.isNotEmpty &&
               operations.last['insert'] is String &&
               !operations.last['insert'].endsWith('\n')) {

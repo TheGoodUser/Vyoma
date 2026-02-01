@@ -19,13 +19,13 @@ class AppRefresh {
     await accProvider.downloadData();
 
     /// initialize article stream via channelId
-    final channelId = accProvider.channelId;
-    latestArticleProvider.initializeArticleStream(channelId);
+    final String id = accProvider.details.channelId!;
+    latestArticleProvider.initializeArticleStream(id);
 
     /// set articles by filter
     await articleByFilterProvider.initialize(
       category: filterProv.category,
-      channelId: channelId,
+      channelId: id,
     );
   }
 }

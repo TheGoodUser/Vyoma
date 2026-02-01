@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:vyoma/core/constants/strings.dart';
@@ -11,15 +13,17 @@ class ThumbnailImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ref = context.watch<ArticleContentProvider>();
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        BoxTitle(title: AppStrings.coverImageTitle),
-        ref.article?.thumbnailImage != null
-            ? ThumbnailPreview(imageUrl: ref.article!.thumbnailImage!)
-            : ThumbnailSelectView(),
-      ],
+    return Consumer<ArticleContentProvider>(
+      builder: (context, provider, child) {
+        var img = provider.article?.thumbnailImage;
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            BoxTitle(title: AppStrings.coverImageTitle),
+            img != null ? ThumbnailPreview() : ThumbnailSelectView(),
+          ],
+        );
+      },
     );
   }
 }

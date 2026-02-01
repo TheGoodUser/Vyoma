@@ -8,6 +8,7 @@ import 'package:vyoma/features/auth/providers/auth_provider.dart';
 import 'package:vyoma/features/home/pages/account/providers/app_reset_provider.dart';
 import 'package:vyoma/features/home/pages/account/screens/accounts_page_shimmer.dart';
 import 'package:vyoma/features/home/pages/account/screens/channel_info_edit_page.dart';
+import 'package:vyoma/features/home/pages/account/screens/id_card_page.dart';
 import 'package:vyoma/features/home/pages/account/screens/personal_info_edit_page.dart';
 import 'package:vyoma/features/home/pages/account/utils/list_reset_methods.dart';
 import 'package:vyoma/features/home/pages/account/widgets/custom_list_tile.dart';
@@ -32,19 +33,19 @@ class _AccountPageState extends State<AccountPage> {
     final authProvider = context.read<AuthProvider>();
     return Consumer2<AccDetailsMgmtProvider, AppResetProvider>(
       builder: (context, accProvider, resetProvider, child) {
-        if (accProvider.isDownloading) {
+        if (accProvider.isLoading) {
           return AccountPageShimmer();
         }
 
-        if (accProvider.dataDownloaded) {
+        if (accProvider.hasData) {
           ImageProvider foregroundImageProvider =
-              isNetworkUrl(accProvider.profilePicPath)
-              ? NetworkImage(accProvider.profilePicPath)
-              : FileImage(File(accProvider.profilePicPath));
+              isNetworkUrl(accProvider.details.avatarUrl!)
+              ? NetworkImage(accProvider.details.avatarUrl!)
+              : FileImage(File(accProvider.details.avatarUrl!));
           ImageProvider backgroundImageProvider =
-              isNetworkUrl(accProvider.channelLogoPath)
-              ? NetworkImage(accProvider.channelLogoPath)
-              : FileImage(File(accProvider.channelLogoPath));
+              isNetworkUrl(accProvider.details.channelLogo!)
+              ? NetworkImage(accProvider.details.channelLogo!)
+              : FileImage(File(accProvider.details.channelLogo!));
           return Container(
             height: double.infinity,
             color: Colors.grey.shade300,
@@ -157,7 +158,10 @@ class _AccountPageState extends State<AccountPage> {
                               icon: Icon(Icons.call_to_action_outlined),
                               title: 'ID Card',
                               subtitle: 'generate id, download id, ',
-                              onPressed: () {},
+                              onPressed: () => showDialog(
+                                context: context,
+                                builder: (context) => IdCardPage(),
+                              ),
                             ),
                             // Contact
                             CustomListTile(

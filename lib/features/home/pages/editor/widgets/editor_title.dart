@@ -18,8 +18,7 @@ class _EditorTitleState extends State<EditorTitle> {
   void initState() {
     super.initState();
 
-    final title =
-        context.read<ArticleContentProvider>().article?.title ?? "";
+    final title = context.read<ArticleContentProvider>().article?.title ?? "";
     _titleController = TextEditingController(text: title);
   }
 
@@ -31,6 +30,7 @@ class _EditorTitleState extends State<EditorTitle> {
 
   @override
   Widget build(BuildContext context) {
+    final provider = context.read<ArticleContentProvider>();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -48,11 +48,9 @@ class _EditorTitleState extends State<EditorTitle> {
             FocusManager.instance.primaryFocus?.unfocus();
           },
           onChanged: (value) {
-            final provider = context.read<ArticleContentProvider>();
-            final articleModel = provider.article;
-            if (articleModel != null) {
-              articleModel.title = value;
-              provider.setArticle(articleModel);
+            if (value.isNotEmpty) {
+              provider.article!.title = value;
+              provider.notify();
             }
           },
           style: Theme.of(context).textTheme.headlineLarge,

@@ -5,8 +5,8 @@ class ToolbarFocusProvider extends ChangeNotifier {
 
   bool get isToolbarVisible => _isToolbarVisible;
 
-  void updateToolbarVisibility() {
-    _isToolbarVisible = !isToolbarVisible;
+  void updateToolbarVisibility(bool isVisible) {
+    _isToolbarVisible = isVisible;
     notifyListeners();
   }
 
@@ -14,5 +14,4 @@ class ToolbarFocusProvider extends ChangeNotifier {
     _isToolbarVisible = false;
     notifyListeners();
   }
-
 }

@@ -5,6 +5,7 @@ import 'package:flutter_quill/flutter_quill.dart';
 import 'package:flutter_quill_extensions/flutter_quill_extensions.dart';
 import 'package:provider/provider.dart';
 import 'package:vyoma/core/constants/strings.dart';
+import 'package:vyoma/core/services/network_url_validator.dart';
 import 'package:vyoma/core/widgets/box_title.dart';
 import 'package:vyoma/core/widgets/custom_snack_bar.dart';
 import 'package:vyoma/features/home/pages/editor/providers/providers.dart';
@@ -35,9 +36,9 @@ class _EditorViewState extends State<EditorView> {
   void _onFocusChange() {
     final toolbarFocusProvider = context.read<ToolbarFocusProvider>();
     if (_focusNode.hasFocus) {
-      toolbarFocusProvider.updateToolbarVisibility();
+      toolbarFocusProvider.updateToolbarVisibility(true);
     } else {
-      toolbarFocusProvider.updateToolbarVisibility();
+      toolbarFocusProvider.updateToolbarVisibility(false);
     }
   }
 
@@ -79,8 +80,7 @@ class _EditorViewState extends State<EditorView> {
                   ...FlutterQuillEmbeds.editorBuilders(
                     imageEmbedConfig: QuillEditorImageEmbedConfig(
                       imageProviderBuilder: (context, imageUrl) {
-                        if (imageUrl.contains("http") ||
-                            imageUrl.contains("https")) {
+                        if (isNetworkUrl(imageUrl)) {
                           return NetworkImage(imageUrl);
                         }
                         return FileImage(File(imageUrl));

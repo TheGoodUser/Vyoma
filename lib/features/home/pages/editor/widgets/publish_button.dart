@@ -64,7 +64,7 @@ class PublishButton extends StatelessWidget {
           /// set articles by filter
           await articleByFilterProvider.initialize(
             category: null,
-            channelId: accProvider.channelId,
+            channelId: accProvider.details.channelId!,
           );
 
           // sleeps for 2 seconds

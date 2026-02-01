@@ -53,7 +53,7 @@ class AudioEmbedBuilder extends EmbedBuilder {
           ),
           if (!isReadOnly) ...[
             const SizedBox(height: 4),
-            AudioPlayerWidget(src: audioSrc),
+            // AudioPlayerWidget(src: audioSrc),
           ] else
             const Text(
               'Audio player (read-only mode)',

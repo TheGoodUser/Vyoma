@@ -1,13 +1,14 @@
 import 'dart:io';
 
-
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:vyoma/core/services/file_picker.dart';
 import 'package:vyoma/core/widgets/channel_email_field.dart';
 import 'package:vyoma/core/widgets/channel_name_field.dart';
+import 'package:vyoma/core/widgets/channel_reg_no_field.dart';
 import 'package:vyoma/core/widgets/channel_socials_field.dart';
+import 'package:vyoma/core/widgets/image_viewer.dart';
 import 'package:vyoma/features/onboard/providers/acc_details_mgmt_provider.dart';
 import 'package:vyoma/features/onboard/screens/onboard_wrapper.dart';
 
@@ -66,134 +67,150 @@ class ChannelDetailsForm extends StatelessWidget {
                   ],
                   const SizedBox(height: 30),
                   FormField<String>(
-                    initialValue: context
-                        .read<AccDetailsMgmtProvider>()
-                        .channelLogoPath,
+                    initialValue: provider.details.channelLogo,
                     validator: (value) {
                       if (value == null || value.isEmpty) {
                         return "Select your channel logo!";
                       }
                       return null;
                     },
-                    builder: (field) => Consumer<AccDetailsMgmtProvider>(
-                      builder: (context, provider, child) {
-                        return Stack(
-                          children: [
-                            provider.channelLogoPath.isNotEmpty
-                                ? ClipRRect(
+                    builder: (field) {
+                      late ImageProvider channelLogoProvider;
+                      final String? imgPath = provider.details.channelLogo;
+
+                      if (imgPath != null) {
+                        channelLogoProvider = FileImage(File(imgPath));
+                      }
+
+                      return Stack(
+                        children: [
+                          imgPath != null
+                              ? GestureDetector(
+                                  onTap: () {
+                                    showDialog(
+                                      context: context,
+                                      builder: (context) => ImageViewer(
+                                        imageProvider: channelLogoProvider,
+                                      ),
+                                    );
+                                  },
+                                  child: ClipRRect(
                                     borderRadius: BorderRadius.circular(15),
-                                    child: Image.file(
-                                      File(provider.channelLogoPath),
+                                    child: Image(
+                                      image: channelLogoProvider,
                                       height: 200,
                                     ),
-                                  )
-                                : Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 5.0,
+                                  ),
+                                )
+                              // Selection Panel
+                              : Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 5.0,
+                                  ),
+                                  child: DottedBorder(
+                                    options: RoundedRectDottedBorderOptions(
+                                      radius: Radius.circular(5),
+                                      dashPattern: [8, 5],
+                                      strokeWidth: 3,
+                                      color: Theme.of(context).highlightColor,
+                                      padding: EdgeInsets.all(16),
                                     ),
-                                    child: DottedBorder(
-                                      options: RoundedRectDottedBorderOptions(
-                                        radius: Radius.circular(5),
-                                        dashPattern: [8, 5],
-                                        strokeWidth: 3,
-                                        color: Theme.of(context).highlightColor,
-                                        padding: EdgeInsets.all(16),
-                                      ),
-                                      child: SizedBox(
-                                        height: 200,
-                                        width: double.infinity,
-                                        child: Column(
-                                          spacing: 5,
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.center,
-                                          children: [
-                                            GestureDetector(
-                                              onTap: () async {
-                                                final imagePath =
-                                                    await AppFilePicker.insertImage();
-                                                if (imagePath.isNotEmpty) {
-                                                  provider.setChannelLogoPath(
-                                                    imagePath,
-                                                  );
-                                                  provider.notify();
-                                                  field.didChange(imagePath);
-                                                }
-                                              },
-                                              child: Container(
-                                                padding: EdgeInsets.all(10),
-                                                decoration: BoxDecoration(
-                                                  shape: BoxShape.circle,
-                                                  color: Colors.blue.shade200,
-                                                ),
-                                                child: Icon(
-                                                  Icons.file_upload_outlined,
-                                                  color: Colors.blue.shade800,
-                                                  size: 30,
-                                                ),
+                                    child: SizedBox(
+                                      height: 200,
+                                      width: double.infinity,
+                                      child: Column(
+                                        spacing: 5,
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.center,
+                                        children: [
+                                          GestureDetector(
+                                            onTap: () async {
+                                              final imagePath =
+                                                  await AppFilePicker.insertImage();
+                                              if (imagePath.isNotEmpty) {
+                                                provider.details.channelLogo =
+                                                    imagePath;
+                                                provider.notify();
+                                                field.didChange(imagePath);
+                                              }
+                                            },
+                                            child: Container(
+                                              padding: EdgeInsets.all(10),
+                                              decoration: BoxDecoration(
+                                                shape: BoxShape.circle,
+                                                color: Colors.blue.shade200,
+                                              ),
+                                              child: Icon(
+                                                Icons.file_upload_outlined,
+                                                color: Colors.blue.shade800,
+                                                size: 30,
                                               ),
                                             ),
-                                            Text(
-                                              field.hasError
-                                                  ? field.errorText.toString()
-                                                  : 'Channel logo',
-                                              textAlign: TextAlign.center,
-                                              style: Theme.of(context)
-                                                  .textTheme
-                                                  .headlineSmall!
-                                                  .copyWith(
-                                                    color: field.hasError
-                                                        ? Colors.redAccent
-                                                        : null,
-                                                    fontWeight: field.hasError
-                                                        ? FontWeight.w700
-                                                        : FontWeight.w500,
-                                                  ),
-                                            ),
-                                          ],
-                                        ),
+                                          ),
+                                          Text(
+                                            field.hasError
+                                                ? field.errorText.toString()
+                                                : 'Channel logo',
+                                            textAlign: TextAlign.center,
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .headlineSmall!
+                                                .copyWith(
+                                                  color: field.hasError
+                                                      ? Colors.redAccent
+                                                      : null,
+                                                  fontWeight: field.hasError
+                                                      ? FontWeight.w700
+                                                      : FontWeight.w500,
+                                                ),
+                                          ),
+                                        ],
                                       ),
-                                    ),
-                                  ),
-
-                            if (provider.channelLogoPath.isNotEmpty)
-                              Positioned(
-                                bottom: 0,
-                                right: 0,
-                                child: GestureDetector(
-                                  onTap: () {
-                                    provider.setChannelLogoPath("");
-                                    provider.notify();
-                                  },
-                                  child: Container(
-                                    padding: EdgeInsets.all(10),
-                                    decoration: BoxDecoration(
-                                      color: Colors.brown,
-                                      shape: BoxShape.circle,
-                                    ),
-                                    child: Icon(
-                                      size: 30,
-                                      Icons.delete_outline_outlined,
-                                      color: Colors.white,
                                     ),
                                   ),
                                 ),
+
+                          // Delete the logo
+                          if (imgPath != null)
+                            Positioned(
+                              bottom: 0,
+                              right: 0,
+                              child: GestureDetector(
+                                onTap: () {
+                                  provider.details.channelLogo = null;
+                                  provider.notify();
+                                },
+                                child: Container(
+                                  padding: EdgeInsets.all(10),
+                                  decoration: BoxDecoration(
+                                    color: Colors.brown,
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: Icon(
+                                    size: 30,
+                                    Icons.delete_outline_outlined,
+                                    color: Colors.white,
+                                  ),
+                                ),
                               ),
-                          ],
-                        );
-                      },
-                    ),
+                            ),
+                        ],
+                      );
+                    },
                   ),
-                  ...[
-                    const SizedBox(height: 30),
-                    ChannelNameField(),
-                    const SizedBox(height: 10),
-                    ChannelEmailField(),
-                    // Channel Socials,
-                    ChannelSocialsField(),
-                    const SizedBox(height: 50),
-                  ],
+                  const SizedBox(height: 30),
+                  ChannelNameField(),
+                  const SizedBox(height: 10),
+                  ChannelEmailField(),
+                  // const SizedBox(height: 10),
+                  ChannelRegNoField(),
+                  const SizedBox(height: 10),
+
+                  // Channel Socials,
+                  ChannelSocialsField(),
+                  const SizedBox(height: 50),
                   // Complete
                   SizedBox(
                     width: double.maxFinite,
@@ -205,7 +222,7 @@ class ChannelDetailsForm extends StatelessWidget {
                           borderRadius: BorderRadius.circular(15),
                         ),
                       ),
-                      onPressed: (provider.isUploading || provider.dataUploaded)
+                      onPressed: (provider.isLoading || provider.hasData)
                           ? null
                           : () async {
                               if (formKey.currentState!.validate()) {
@@ -219,7 +236,7 @@ class ChannelDetailsForm extends StatelessWidget {
                                 }
                               }
                             },
-                      child: provider.isUploading
+                      child: provider.isLoading
                           ? SizedBox(
                               height: 25,
                               width: 25,
@@ -229,7 +246,7 @@ class ChannelDetailsForm extends StatelessWidget {
                               ),
                             )
                           : Text(
-                              provider.dataUploaded
+                              provider.hasData
                                   ? 'Complete'
                                   : 'Save and Continue',
                               style: Theme.of(context).textTheme.headlineSmall

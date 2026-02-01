@@ -17,7 +17,10 @@ class _ChannelEmailFieldState extends State<ChannelEmailField> {
   @override
   void initState() {
     super.initState();
-    final channelEmail = context.read<AccDetailsMgmtProvider>().channelEmail;
+    final channelEmail = context
+        .read<AccDetailsMgmtProvider>()
+        .details
+        .channelEmail;
     _channelEmailController = TextEditingController(text: channelEmail);
   }
 
@@ -52,7 +55,7 @@ class _ChannelEmailFieldState extends State<ChannelEmailField> {
             FocusManager.instance.primaryFocus?.unfocus();
           },
           onChanged: (value) {
-            provider.setChannelEmail(value);
+            provider.details.channelEmail = value;
           },
           validator: (value) {
             if (value != null) {
@@ -78,7 +81,7 @@ class _ChannelEmailFieldState extends State<ChannelEmailField> {
               String? email = AccountDetailsService.currentEmailAddress();
               _channelEmailController.text = email ?? "";
               if (email != null) {
-                provider.setChannelEmail(email);
+                provider.details.channelEmail = email;
               }
             },
             child: Container(

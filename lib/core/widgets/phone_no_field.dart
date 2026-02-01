@@ -16,7 +16,7 @@ class _PhoneNoFieldState extends State<PhoneNoField> {
   @override
   void initState() {
     super.initState();
-    final phoneNo = context.read<AccDetailsMgmtProvider>().phoneNo;
+    final phoneNo = context.read<AccDetailsMgmtProvider>().details.phone;
     _phoneNoController = TextEditingController(text: phoneNo);
   }
 
@@ -51,7 +51,7 @@ class _PhoneNoFieldState extends State<PhoneNoField> {
             FocusManager.instance.primaryFocus?.unfocus();
           },
           onChanged: (phoneNo) {
-            provider.setPhoneNo(phoneNo);
+            provider.details.phone = phoneNo;
           },
           validator: (value) {
             if (value != null) {

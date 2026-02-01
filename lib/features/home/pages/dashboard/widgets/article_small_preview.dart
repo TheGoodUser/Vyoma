@@ -134,7 +134,7 @@ class _ArticleSmallPreviewState extends State<ArticleSmallPreview> {
                     final provider = context.read<AccDetailsMgmtProvider>();
                     if (provider.hasWebUrl) {
                       final url =
-                          '${provider.channelWebUrl}/${model.location}/${model.category}/${model.slug}';
+                          '${provider.details.channelUrl}/${model.location}/${model.category}/${model.slug}';
                       final webViewController = WebViewController()
                         ..setJavaScriptMode(JavaScriptMode.unrestricted)
                         ..loadRequest(Uri.parse(url));

@@ -1,6 +1,3 @@
-import 'dart:developer';
-import 'package:pretty_json/pretty_json.dart';
-
 import 'package:flutter/foundation.dart' as foundation;
 import 'package:flutter/material.dart';
 import 'package:uuid/uuid.dart';
@@ -24,6 +21,7 @@ class ArticleUploadProvider extends ChangeNotifier {
 
   bool get isLoading => _isLoading;
 
+  /// [channelName] is required for watermarking image
   Future<bool> start({
     required DeltaToHtmlProvider converterProvider,
     required AccDetailsMgmtProvider accDetailProvider,
@@ -45,7 +43,7 @@ class ArticleUploadProvider extends ChangeNotifier {
       }
 
       final article = articleProvider.article!;
-      final channelId = accDetailProvider.channelId;
+      final String channelId = accDetailProvider.details.channelId!;
 
       // Prepare article metadata
       await _prepareArticleMetadata(
@@ -60,15 +58,15 @@ class ArticleUploadProvider extends ChangeNotifier {
         article: article,
         channelId: channelId,
         htmlContent: converterProvider.html!,
+        channelName: accDetailProvider.details.channelName!,
       );
 
       // Upload cover image
       await _uploadCoverImage(
         article: article,
         channelId: channelId,
+        channelName: accDetailProvider.details.channelName!,
       );
-
-      log(prettyJson(article.toJson(), indent: 3));
 
       /// Update article details in table
       await ArticleUploadService.upsertToTable(article.toJson(), article.id!);
@@ -82,7 +80,6 @@ class ArticleUploadProvider extends ChangeNotifier {
     return false;
   }
 
-
   // Helper Methods
   bool _validateProviders(
     DeltaToHtmlProvider converterProvider,
@@ -90,7 +87,7 @@ class ArticleUploadProvider extends ChangeNotifier {
     ArticleContentProvider articleProvider,
   ) {
     return converterProvider.hasHtml &&
-        accDetailProvider.dataDownloaded &&
+        accDetailProvider.hasData &&
         articleProvider.hasArticle;
   }
 
@@ -111,14 +108,15 @@ class ArticleUploadProvider extends ChangeNotifier {
     article.views ??= 0;
 
     // Set URL structure
-    article.articleUrl ??= '/${article.location}/${article.category}/${article.slug}';
+    article.articleUrl ??=
+        '/${article.location}/${article.category}/${article.slug}';
 
     // Set channel ID
     article.channelId ??= channelId;
 
     // Set author information
-    article.author ??= accDetailProvider.fullName;
-    article.authorImage ??= accDetailProvider.profilePicPath;
+    article.author ??= accDetailProvider.details.name;
+    article.authorImage ??= accDetailProvider.details.avatarUrl;
     article.authorBio ??= ''; // TODO: Add author bio if available
 
     // Set timestamps
@@ -132,16 +130,19 @@ class ArticleUploadProvider extends ChangeNotifier {
     article.summaryByAI ??= [];
   }
 
+  /// [channelName] is required for watermarking
   Future<void> _uploadArticleContent({
     required ArticleModel article,
     required String channelId,
     required String htmlContent,
+    required String channelName,
   }) async {
     // Process and upload content media
     final List<String> contentData = await ArticleUploadService.getContentMedia(
       htmlContent: htmlContent,
       channelId: channelId,
       articleId: article.id!,
+      channelName: channelName,
     );
 
     article.content = contentData;
@@ -150,18 +151,17 @@ class ArticleUploadProvider extends ChangeNotifier {
     article.description = GenerateDescription.generate(contentData);
   }
 
+  /// [channelName] is required for watermarking
   Future<void> _uploadCoverImage({
     required ArticleModel article,
     required String channelId,
+    required String channelName,
   }) async {
-    if (article.thumbnailImage == null || article.thumbnailImage!.isEmpty) {
-      throw Exception('Cover image is required');
-    }
-
     final coverImageUrl = await ArticleUploadService.getCoverImageUrl(
       channelId: channelId,
       articleId: article.id!,
       coverImagePath: article.thumbnailImage!,
+      channelName: channelName,
     );
 
     article.thumbnailImage = coverImageUrl;

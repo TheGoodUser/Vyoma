@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:vyoma/features/auth/providers/auth_labels_provider.dart';
 import 'package:vyoma/features/auth/providers/auth_provider.dart';
+import 'package:vyoma/features/home/pages/account/providers/id_card_transfer_provider.dart';
 import 'package:vyoma/features/home/pages/dashboard/providers/article_by_id_provider.dart';
 import 'package:vyoma/features/home/pages/dashboard/providers/article_filter_provider.dart';
 import 'package:vyoma/features/home/pages/dashboard/providers/articles_by_filter_provider.dart';
@@ -36,5 +37,6 @@ class ResetMethods {
     Provider.of<SearchResultsProvider>(context, listen: false).reset,
     Provider.of<ToolbarFocusProvider>(context, listen: false).reset,
     Provider.of<OnboardWrapperProvider>(context, listen: false).reset,
+    Provider.of<IdCardTransferProvider>(context, listen: false).reset,
   ];
 }

@@ -53,7 +53,7 @@ class _SearchFieldState extends State<SearchField> {
           overlayChildBuilder: (context) {
             return Consumer2<AccDetailsMgmtProvider, SearchResultsProvider>(
               builder: (context, accProvider, searchProvider, child) {
-                if (accProvider.isDownloading || searchProvider.isLoading) {
+                if (accProvider.isLoading || searchProvider.isLoading) {
                   return _wrapperBuilder(child: SearchResultsShimmer());
                 }
 
@@ -69,7 +69,7 @@ class _SearchFieldState extends State<SearchField> {
                   );
                 }
 
-                if (accProvider.dataDownloaded && searchProvider.hasResults) {
+                if (accProvider.hasData && searchProvider.hasResults) {
                   return _wrapperBuilder(
                     child: SingleChildScrollView(
                       child: Column(
@@ -107,7 +107,7 @@ class _SearchFieldState extends State<SearchField> {
                                     context: context,
                                     builder: (context) => ArticleSmallPreview(
                                       articleId: result.id,
-                                      channelId: accProvider.channelId,
+                                      channelId: accProvider.details.channelId,
                                     ),
                                   );
                                 },
@@ -181,11 +181,11 @@ class _SearchFieldState extends State<SearchField> {
 
           child: Consumer<AccDetailsMgmtProvider>(
             builder: (context, provider, child) {
-              if (provider.isDownloading) {
+              if (provider.isLoading) {
                 return LinearProgressIndicator();
               }
 
-              if (provider.dataDownloaded) {
+              if (provider.hasData) {
                 return TextField(
                   focusNode: _focusNode,
                   controller: _searchTextController,
@@ -208,7 +208,7 @@ class _SearchFieldState extends State<SearchField> {
                       _portalController.show();
                       await context.read<SearchResultsProvider>().fetchMatches(
                         _searchTextController.text.trim(),
-                        provider.channelId,
+                        provider.details.channelId!,
                       );
                     } else {
                       _portalController.hide();
@@ -218,7 +218,11 @@ class _SearchFieldState extends State<SearchField> {
                 );
               }
 
-              return Text(provider.error);
+              if (provider.hasError) {
+                return Text(provider.error);
+              }
+
+              return LinearProgressIndicator();
             },
           ),
         ),
