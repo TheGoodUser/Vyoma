@@ -1,5 +1,6 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:vyoma/core/constants/enums/article_category_enum.dart';
+import 'package:vyoma/features/home/pages/dashboard/models/channel_analytics_model.dart';
 
 class DashboardDetailsService {
   static final SupabaseClient _supabase = Supabase.instance.client;
@@ -62,7 +63,6 @@ class DashboardDetailsService {
   }
 
   /// Fetch article based on its id and channel id (RPC)
-
   static Future<Map<String, dynamic>> articleFetchById(
     String articleId,
     String channelId,
@@ -76,6 +76,16 @@ class DashboardDetailsService {
       return results;
     }
     return {};
+  }
+
+  /// Get Channel Analytics
+  static Stream<ChannelAnalyticsModel> getChannelAnalytics(String channelId) {
+    final id = _currentUserId();
+    if (id == null) return Stream.value(ChannelAnalyticsModel.fromJson({}));
+    return _supabase
+        .rpc('get_channel_stats', params: {'channel_id': channelId})
+        .asStream()
+        .map((event) => ChannelAnalyticsModel.fromJson(event));
   }
 
   /// Delete an article table

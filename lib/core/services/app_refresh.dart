@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:provider/provider.dart';
 import 'package:vyoma/features/home/pages/dashboard/providers/article_filter_provider.dart';
 import 'package:vyoma/features/home/pages/dashboard/providers/articles_by_filter_provider.dart';
+import 'package:vyoma/features/home/pages/dashboard/providers/channel_analytics_provider.dart';
 import 'package:vyoma/features/home/pages/dashboard/providers/latest_article_provider.dart';
 import 'package:vyoma/features/onboard/providers/acc_details_mgmt_provider.dart';
 
@@ -14,11 +15,12 @@ class AppRefresh {
     final filterProv = context.read<ArticleFilterProvider>();
     final latestArticleProvider = context.read<LatestArticleProvider>();
     final articleByFilterProvider = context.read<ArticlesByFilterProvider>();
+    final channelAnalyticsProvider = context.read<ChannelAnalyticsProvider>();
 
     // set account details
     await accProvider.downloadData();
 
-    /// initialize article stream via channelId
+    /// initialize article stream via channelId (Stream)
     final String id = accProvider.details.channelId!;
     latestArticleProvider.initializeArticleStream(id);
 
@@ -27,5 +29,8 @@ class AppRefresh {
       category: filterProv.category,
       channelId: id,
     );
+
+    /// channel analytics (Stream)
+    channelAnalyticsProvider.init(id);
   }
 }

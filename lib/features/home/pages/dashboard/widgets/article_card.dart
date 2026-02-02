@@ -237,7 +237,7 @@ class _ArticleCardState extends State<ArticleCard> {
                       Spacer(),
 
                       // Delete Article
-                      Consumer<ArticleDeletionProvider>(
+                      Consumer<ArticleDeletionProvider> (
                         builder: (context, provider, child) {
                           return SizedBox(
                             height: 32,

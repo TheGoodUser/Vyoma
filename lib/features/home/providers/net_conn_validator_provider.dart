@@ -30,6 +30,11 @@ class NetConnValidatorProvider extends ChangeNotifier {
     );
   }
 
+  void reset() {
+    _hasConn = false;
+    notifyListeners();
+  }
+
   @override
   void dispose() {
     _subscription?.cancel();

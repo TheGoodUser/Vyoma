@@ -4,8 +4,10 @@ import 'package:vyoma/features/auth/providers/auth_labels_provider.dart';
 import 'package:vyoma/features/auth/providers/auth_provider.dart';
 import 'package:vyoma/features/home/pages/account/providers/id_card_transfer_provider.dart';
 import 'package:vyoma/features/home/pages/dashboard/providers/article_by_id_provider.dart';
+import 'package:vyoma/features/home/pages/dashboard/providers/article_deletion_provider.dart';
 import 'package:vyoma/features/home/pages/dashboard/providers/article_filter_provider.dart';
 import 'package:vyoma/features/home/pages/dashboard/providers/articles_by_filter_provider.dart';
+import 'package:vyoma/features/home/pages/dashboard/providers/channel_analytics_provider.dart';
 import 'package:vyoma/features/home/pages/dashboard/providers/latest_article_provider.dart';
 import 'package:vyoma/features/home/pages/dashboard/providers/search_results_provider.dart';
 import 'package:vyoma/features/home/pages/editor/providers/article_upload_provider.dart';
@@ -13,6 +15,8 @@ import 'package:vyoma/features/home/pages/editor/providers/delta_to_html_provide
 import 'package:vyoma/features/home/pages/editor/providers/html_to_delta_provider.dart';
 import 'package:vyoma/features/home/pages/editor/providers/providers.dart';
 import 'package:vyoma/features/home/providers/bottom_navigation_provider.dart';
+import 'package:vyoma/features/home/providers/net_conn_validator_provider.dart';
+import 'package:vyoma/features/local_storage/articles/providers/article_store_provider.dart';
 import 'package:vyoma/features/onboard/providers/acc_details_mgmt_provider.dart';
 import 'package:vyoma/features/onboard/providers/onboard_wrapper_provider.dart';
 
@@ -38,5 +42,9 @@ class ResetMethods {
     Provider.of<ToolbarFocusProvider>(context, listen: false).reset,
     Provider.of<OnboardWrapperProvider>(context, listen: false).reset,
     Provider.of<IdCardTransferProvider>(context, listen: false).reset,
+    Provider.of<ChannelAnalyticsProvider>(context, listen: false).reset,
+    Provider.of<ArticleStoreProvider>(context, listen: false).reset,
+    Provider.of<ArticleDeletionProvider>(context, listen: false).reset,
+    Provider.of<NetConnValidatorProvider>(context, listen: false).reset,
   ];
 }

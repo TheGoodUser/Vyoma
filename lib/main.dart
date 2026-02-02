@@ -15,6 +15,7 @@ import 'package:vyoma/features/home/pages/dashboard/providers/article_by_id_prov
 import 'package:vyoma/features/home/pages/dashboard/providers/article_deletion_provider.dart';
 import 'package:vyoma/features/home/pages/dashboard/providers/article_filter_provider.dart';
 import 'package:vyoma/features/home/pages/dashboard/providers/articles_by_filter_provider.dart';
+import 'package:vyoma/features/home/pages/dashboard/providers/channel_analytics_provider.dart';
 import 'package:vyoma/features/home/pages/dashboard/providers/latest_article_provider.dart';
 import 'package:vyoma/features/home/pages/dashboard/providers/notification_filter_provider.dart';
 import 'package:vyoma/features/home/pages/dashboard/providers/search_results_provider.dart';
@@ -91,6 +92,8 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (context) => IdCardTransferProvider()),
         // Article Store Provider
         ChangeNotifierProvider(create: (context) => ArticleStoreProvider()),
+        // Channel Analytics Provider
+        ChangeNotifierProvider(create: (context) => ChannelAnalyticsProvider()),
         // App Reset Provider
         ChangeNotifierProvider(create: (context) => AppResetProvider()),
       ],

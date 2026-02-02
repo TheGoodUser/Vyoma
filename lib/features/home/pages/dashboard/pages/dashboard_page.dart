@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:vyoma/core/services/app_refresh.dart';
 import 'package:vyoma/core/widgets/box_title.dart';
 import 'package:vyoma/features/home/pages/dashboard/widgets/channel_analytics_box.dart';
+import 'package:vyoma/features/home/pages/dashboard/widgets/channel_analytics_card.dart';
 import 'package:vyoma/features/home/pages/dashboard/widgets/latest_article_card.dart';
 import 'package:vyoma/features/home/pages/dashboard/widgets/notification_builder.dart';
 import 'package:vyoma/features/home/pages/dashboard/widgets/search_field.dart';
@@ -88,55 +89,7 @@ class _DashboardPageState extends State<DashboardPage> {
                     const SizedBox(height: 12),
 
                     // Channel Analytics
-                    Container(
-                      padding: EdgeInsets.all(8),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(15),
-                      ),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(15),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          spacing: 5,
-                          children: [
-                            Row(
-                              spacing: 5,
-                              children: [
-                                Expanded(
-                                  child: ChannelAnalyticsBox(
-                                    value: '208',
-                                    icon: Icon(
-                                      Icons.remove_red_eye_outlined,
-                                      color: Color(0xFFE55050),
-                                    ),
-                                    description: 'views by now',
-                                  ),
-                                ),
-                                Expanded(
-                                  child: ChannelAnalyticsBox(
-                                    value: '450',
-                                    icon: Icon(
-                                      Icons.edit_note,
-                                      color: Color(0xFFE55050),
-                                    ),
-                                    description: 'articles yet',
-                                  ),
-                                ),
-                              ],
-                            ),
-                            ChannelAnalyticsBox(
-                              value: '0',
-                              icon: Icon(
-                                Icons.timelapse_outlined,
-                                color: Color(0xFFE55050),
-                              ),
-                              description: 'pending articles by team',
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
+                    ChannelAnalyticsCard(),
                   ],
                 ),
                 const SizedBox(height: 30),

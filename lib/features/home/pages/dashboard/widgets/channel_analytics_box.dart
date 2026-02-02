@@ -4,7 +4,13 @@ class ChannelAnalyticsBox extends StatelessWidget {
   final String value;
   final String description;
   final Icon icon;
-  const ChannelAnalyticsBox({super.key, required this.value, required this.icon, required this.description});
+
+  const ChannelAnalyticsBox({
+    super.key,
+    required this.value,
+    required this.icon,
+    required this.description,
+  });
 
   @override
   Widget build(BuildContext context) {

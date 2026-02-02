@@ -1,12 +1,15 @@
 class ChannelAnalyticsModel {
-  int? totalViews;
-  int? totalArticles;
+  int totalViews = 0;
+  int totalArticles = 0;
 
-  ChannelAnalyticsModel({this.totalViews, this.totalArticles});
+  ChannelAnalyticsModel({
+    required this.totalViews,
+    required this.totalArticles,
+  });
 
   ChannelAnalyticsModel.fromJson(Map<String, dynamic> json) {
-    totalViews = json['total_views'];
-    totalArticles = json['total_articles'];
+    totalViews = json['total_views'] ?? 0;
+    totalArticles = json['total_articles'] ?? 0;
   }
 
   Map<String, dynamic> toJson() {
