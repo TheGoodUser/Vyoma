@@ -111,14 +111,9 @@ class ArticleUploadService {
       final byteData = await file.readAsBytes();
       final originalBytes = byteData.buffer.asUint8List();
 
-      /// RESIZE IMAGE (DIMENSION + SIZE)
-      final processedBytes = await ImageConversion.start(
-        originalBytes: originalBytes,
-      );
-
       /// WATERMARKING IMAGES
-      final byteArray = await ImageWaterMarker.start(
-        originalImageBytes: processedBytes,
+      final wmBytes = await ImageWaterMarker.start(
+        originalImageBytes: originalBytes,
         watermarkText: channelName.toUpperCase(),
         opacity: 0.3,
         fontSize: 30,
@@ -127,17 +122,14 @@ class ArticleUploadService {
         repeatSpacing: 300,
       );
 
-      if (byteArray != null) {
-        await bucketObj.uploadBinary(
-          path,
-          byteArray,
-          fileOptions: FileOptions(upsert: true, contentType: mime),
-        );
-      } else {
-        throw Exception(
-          "DATA_UPLOAD_SERVICE: IMG WM BYTEARRAY FOUND TO BE NULL",
-        );
-      }
+      /// RESIZE IMAGE (DIMENSION + SIZE)
+      final byteArray = await ImageConversion.start(originalBytes: wmBytes!);
+
+      await bucketObj.uploadBinary(
+        path,
+        byteArray,
+        fileOptions: FileOptions(upsert: true),
+      );
 
       // get public url
       return bucketObj.getPublicUrl(path);
@@ -175,6 +167,7 @@ class ArticleUploadService {
   /// It returns content in HTML format with updated network URLs.
   /// This function replaces the local media URLs with the public network URLs
   static Future<List<String>> getContentMedia({
+    bool isBeingSaved = false,
     required String channelId,
     required String articleId,
     required String htmlContent,
@@ -192,17 +185,22 @@ class ArticleUploadService {
         // no src html tags
         if (path == null) return tag;
 
-        // already a network url
-        if (isNetworkUrl(path)) return tag;
+        if (!isBeingSaved) {
+          // already a network url
+          if (isNetworkUrl(path)) return tag;
 
-        final networkUrl = await _getWatermarkedFileUrl(
-          channelId,
-          articleId,
-          path,
-          channelName,
-          FileType.typeOf(tag),
-        );
-        return tag.replaceAll(path, networkUrl);
+          final networkUrl = await _getWatermarkedFileUrl(
+            channelId,
+            articleId,
+            path,
+            channelName,
+            FileType.typeOf(tag),
+          );
+          return tag.replaceAll(path, networkUrl);
+        } else {
+          return tag;
+        }
+
       }).toList(),
     );
   }

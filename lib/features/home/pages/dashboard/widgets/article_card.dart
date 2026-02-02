@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:vyoma/core/constants/enums/article_category_enum.dart';
 import 'package:vyoma/core/constants/strings.dart';
 import 'package:vyoma/core/models/article_model.dart';
 import 'package:vyoma/core/services/app_refresh.dart';
@@ -90,6 +91,40 @@ class _ArticleCardState extends State<ArticleCard> {
                         width: double.infinity,
                         image: coverImage,
                         fit: BoxFit.cover,
+                      ),
+                    ),
+
+                    // Category
+                    Align(
+                      alignment: Alignment.topRight,
+                      child: Container(
+                        margin: EdgeInsets.all(8),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          border: Border.all(color: Colors.brown),
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 4,
+                        ),
+                        child: Row(
+                          spacing: 5,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              ArticleCategoryEnum.fromString(
+                                article.category!,
+                              ).iconData,
+                              size: 16,
+                            ),
+                            Text(
+                              article.category ?? "NA",
+                              style: Theme.of(context).textTheme.headlineMedium
+                                  ?.copyWith(color: Colors.black, fontSize: 14),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
 
@@ -237,7 +272,8 @@ class _ArticleCardState extends State<ArticleCard> {
 
                                     if (shouldDelete != null && shouldDelete) {
                                       await provider.deleteArticle(
-                                        article!.id!,
+                                        article!.channelId!,
+                                        article.id!,
                                       );
                                       if (context.mounted) {
                                         await AppRefresh.refresh(context);
@@ -254,7 +290,7 @@ class _ArticleCardState extends State<ArticleCard> {
                                         .headlineMedium
                                         ?.copyWith(
                                           color: Colors.white,
-                                          fontSize: 15,
+                                          fontSize: 14,
                                         ),
                                   ),
                                 ),
@@ -331,32 +367,11 @@ class _ArticleCardState extends State<ArticleCard> {
                               style: Theme.of(context).textTheme.headlineMedium
                                   ?.copyWith(
                                     color: Colors.blueGrey.shade700,
-                                    fontSize: 15,
+                                    fontSize: 14,
                                   ),
                             ),
                           ),
                           icon: Icon(isUrlCopied ? Icons.done_all : Icons.copy),
-                        ),
-                      ),
-
-                      const SizedBox(width: 12),
-
-                      // Category
-                      Container(
-                        decoration: BoxDecoration(
-                          border: Border.all(color: Colors.brown),
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 4,
-                        ),
-                        child: FittedBox(
-                          child: Text(
-                            article.category ?? "NA",
-                            style: Theme.of(context).textTheme.headlineMedium
-                                ?.copyWith(color: Colors.black, fontSize: 15),
-                          ),
                         ),
                       ),
                     ],

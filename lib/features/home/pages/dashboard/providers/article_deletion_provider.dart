@@ -12,12 +12,14 @@ class ArticleDeletionProvider extends ChangeNotifier {
 
   bool get hasError => _error != null;
 
-  Future<void> deleteArticle(String articleId) async {
+  Future<void> deleteArticle(String channelId, String articleId) async {
     _clearError();
     _setLoading(true);
     try {
-      await Future.delayed(Duration(milliseconds: 1200));
-      await DashboardDetailsService.deleteArticle(articleId);
+      await Future.wait([
+        DashboardDetailsService.deleteArticleTable(articleId),
+        DashboardDetailsService.deleteArticleStorage(channelId, articleId),
+      ]);
     } catch (e) {
       _setError(e);
     } finally {

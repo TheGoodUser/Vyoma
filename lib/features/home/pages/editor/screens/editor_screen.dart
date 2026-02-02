@@ -7,13 +7,13 @@ import 'package:vyoma/features/home/pages/editor/providers/html_to_delta_provide
 import 'package:vyoma/features/home/pages/editor/widgets/article_category.dart';
 import 'package:vyoma/features/home/pages/editor/widgets/author_details.dart';
 import 'package:vyoma/features/home/pages/editor/widgets/datetime_selection.dart';
+import 'package:vyoma/features/home/pages/editor/widgets/editor_action_buttons.dart';
 import 'package:vyoma/features/home/pages/editor/widgets/editor_pop_avoid.dart';
 import 'package:vyoma/features/home/pages/editor/widgets/editor_title.dart';
 import 'package:vyoma/features/home/pages/editor/widgets/editor_toolbar.dart';
 import 'package:vyoma/features/home/pages/editor/widgets/editor_view.dart';
 import 'package:vyoma/features/home/pages/editor/widgets/event_location.dart';
 import 'package:vyoma/features/home/pages/editor/widgets/exclusive_tile.dart';
-import 'package:vyoma/features/home/pages/editor/widgets/publish_button.dart';
 import 'package:vyoma/features/home/pages/editor/widgets/thumbnail_image/thumbnail_image.dart';
 
 class EditorScreen extends StatefulWidget {
@@ -72,76 +72,95 @@ class _EditorScreenState extends State<EditorScreen> {
       },
       child: Scaffold(
         bottomNavigationBar: EditorToolbar(quillController: _quillController),
-        floatingActionButton: PublishButton(quillController: _quillController),
         body: SafeArea(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 10),
-            child: Consumer<ArticleContentProvider>(
-              builder: (context, provider, child) {
-                if (provider.isLoading) {
-                  return Center(child: CircularProgressIndicator());
-                }
+          child: Stack(
+            children: [
+              SingleChildScrollView(
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                child: Column(
+                  children: [
+                    const SizedBox(height: 70),
+                    Consumer<ArticleContentProvider>(
+                      builder: (context, provider, child) {
+                        if (provider.isLoading) {
+                          return Center(child: CircularProgressIndicator());
+                        }
 
-                if (provider.hasError) {
-                  return Center(child: Text(provider.error!));
-                }
+                        if (provider.hasError) {
+                          return Center(child: Text(provider.error!));
+                        }
 
-                if (provider.hasArticle) {
-                  return Column(
-                    key: ValueKey(provider.article?.id),
-                    children: [
-                      SizedBox(height: 15),
-                      ArticleCategory(),
-                      SizedBox(height: 15),
-                      EditorTitle(),
-                      SizedBox(height: 30),
-                      AuthorDetails(),
-                      SizedBox(height: 30),
-                      ThumbnailImage(),
-                      SizedBox(height: 30),
+                        if (provider.hasArticle) {
+                          return Column(
+                            key: ValueKey(provider.article?.id),
+                            children: [
+                              SizedBox(height: 15),
+                              ArticleCategory(),
+                              SizedBox(height: 15),
+                              EditorTitle(),
+                              SizedBox(height: 30),
+                              AuthorDetails(),
+                              SizedBox(height: 30),
+                              ThumbnailImage(),
+                              SizedBox(height: 30),
 
-                      // Editor - NO Consumer here, just listen to changes
-                      Consumer<HtmlToDeltaProvider>(
-                        builder: (context, deltaProvider, child) {
-                          if (deltaProvider.isLoading) {
-                            return Center(
-                              child: CircularProgressIndicator(
-                                color: Colors.black,
+                              // Editor - NO Consumer here, just listen to changes
+                              Consumer<HtmlToDeltaProvider>(
+                                builder: (context, deltaProvider, child) {
+                                  if (deltaProvider.isLoading) {
+                                    return Center(
+                                      child: CircularProgressIndicator(
+                                        color: Colors.black,
+                                      ),
+                                    );
+                                  }
+
+                                  if (deltaProvider.hasError) {
+                                    return Center(
+                                      child: Text(deltaProvider.error!),
+                                    );
+                                  }
+
+                                  // Update controller content ONCE when delta is ready
+                                  if (deltaProvider.hasDelta &&
+                                      !_hasInitializedContent) {
+                                    WidgetsBinding.instance
+                                        .addPostFrameCallback((_) {
+                                          _updateControllerContent(
+                                            deltaProvider.delta!,
+                                          );
+                                        });
+                                  }
+
+                                  // Always return the SAME controller
+                                  return EditorView(
+                                    quillController: _quillController,
+                                  );
+                                },
                               ),
-                            );
-                          }
 
-                          if (deltaProvider.hasError) {
-                            return Center(child: Text(deltaProvider.error!));
-                          }
+                              SizedBox(height: 30),
+                              DatetimeSelection(),
+                              SizedBox(height: 30),
+                              EventLocation(),
+                              SizedBox(height: 30),
+                              ExclusiveStoryTile(),
+                              SizedBox(height: 100),
+                            ],
+                          );
+                        }
 
-                          // Update controller content ONCE when delta is ready
-                          if (deltaProvider.hasDelta &&
-                              !_hasInitializedContent) {
-                            WidgetsBinding.instance.addPostFrameCallback((_) {
-                              _updateControllerContent(deltaProvider.delta!);
-                            });
-                          }
+                        return Center(child: CircularProgressIndicator());
+                      },
+                    ),
+                  ],
+                ),
+              ),
 
-                          // Always return the SAME controller
-                          return EditorView(quillController: _quillController);
-                        },
-                      ),
-
-                      SizedBox(height: 30),
-                      DatetimeSelection(),
-                      SizedBox(height: 30),
-                      EventLocation(),
-                      SizedBox(height: 30),
-                      ExclusiveStoryTile(),
-                      SizedBox(height: 100),
-                    ],
-                  );
-                }
-
-                return Center(child: CircularProgressIndicator());
-              },
-            ),
+              /// Action buttons
+              /// Discard, Save, Publish
+              EditorActionButtons(quillController: _quillController),
+            ],
           ),
         ),
       ),

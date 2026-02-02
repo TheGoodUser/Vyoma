@@ -10,10 +10,11 @@ Future<bool?> showConfirmDialog({
   Color? noColor,
   IconData? icon,
   Color? iconColor,
+  bool barrierDismissible = false,
 }) {
   return showDialog<bool>(
     context: context,
-    barrierDismissible: false,
+    barrierDismissible: barrierDismissible,
     builder: (context) {
       return Dialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),

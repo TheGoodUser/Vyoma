@@ -17,8 +17,18 @@ class PublishButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return FloatingActionButton.extended(
-      label: Text('Upload'),
+    return ElevatedButton(
+      style: ElevatedButton.styleFrom(
+        backgroundColor: Color(0xFF38A169),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(13)),
+      ),
+      child: Text(
+        'Upload',
+        style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+          color: Colors.white,
+          fontSize: 14.5,
+        ),
+      ),
       onPressed: () async {
         final deltaJson = quillController.document.toDelta().toJson();
 
@@ -52,8 +62,6 @@ class PublishButton extends StatelessWidget {
             ),
           );
         } else {
-          debugPrint("Started loading");
-          // show loading dialog
           // started conversion in dialog only
           showDialog(
             barrierDismissible: false,
@@ -61,24 +69,15 @@ class PublishButton extends StatelessWidget {
             builder: (context) => UploadDialog(deltaJson: deltaJson),
           );
 
-          /// set articles by filter
+          /// TODO: remove this afterwards
+          /// Refresh the whole screen
           await articleByFilterProvider.initialize(
             category: null,
             channelId: accProvider.details.channelId!,
           );
 
-          // sleeps for 2 seconds
-          await Future.delayed(Duration(seconds: 2));
-
           // go the dashboard
           navProvider.updateIndex(0);
-
-          if (context.mounted) {
-            // This pops the Dialog
-            Navigator.of(context, rootNavigator: true).pop();
-            // This pops the Editor
-            Navigator.of(context).pop();
-          }
         }
       },
     );

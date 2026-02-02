@@ -18,7 +18,6 @@ class _UploadDialogState extends State<UploadDialog> {
   @override
   void initState() {
     super.initState();
-
     final converterProvider = context.read<DeltaToHtmlProvider>();
     final accDetailProvider = context.read<AccDetailsMgmtProvider>();
     final articleProvider = context.read<ArticleContentProvider>();
@@ -35,9 +34,14 @@ class _UploadDialogState extends State<UploadDialog> {
         articleProvider: articleProvider,
       );
 
-      // auto close the dialog after success
       if (mounted) {
-        Navigator.pop(context);
+        if (!uploadProvider.hasError) {
+          /// Close the Dialog
+          Navigator.of(context).pop();
+
+          /// Close the Editor (back to home/list)
+          Navigator.of(context).pop();
+        }
       }
     });
   }

@@ -8,6 +8,7 @@ import 'package:vyoma/core/services/read_time_calculator.dart';
 import 'package:vyoma/features/home/pages/editor/providers/article_content_provider.dart';
 import 'package:vyoma/features/home/pages/editor/providers/delta_to_html_provider.dart';
 import 'package:vyoma/features/home/pages/editor/services/data_upload_service.dart';
+import 'package:vyoma/features/local_storage/articles/services/article_store_services.dart';
 import 'package:vyoma/features/onboard/providers/acc_details_mgmt_provider.dart';
 
 class ArticleUploadProvider extends ChangeNotifier {
@@ -46,7 +47,7 @@ class ArticleUploadProvider extends ChangeNotifier {
       final String channelId = accDetailProvider.details.channelId!;
 
       // Prepare article metadata
-      await _prepareArticleMetadata(
+      _prepareArticleMetadata(
         article: article,
         channelId: channelId,
         accDetailProvider: accDetailProvider,
@@ -70,7 +71,9 @@ class ArticleUploadProvider extends ChangeNotifier {
 
       /// Update article details in table
       await ArticleUploadService.upsertToTable(article.toJson(), article.id!);
-      debugPrint('done');
+
+      /// Remove the article from draft (if it exists there)
+      ArticleStoreService.remove(article.id!);
       return true;
     } catch (e) {
       _setError(e);
@@ -92,12 +95,12 @@ class ArticleUploadProvider extends ChangeNotifier {
   }
 
   /// This will ensure the following article details are fulfilled
-  Future<void> _prepareArticleMetadata({
+  void _prepareArticleMetadata({
     required ArticleModel article,
     required String channelId,
     required AccDetailsMgmtProvider accDetailProvider,
     required String htmlContent,
-  }) async {
+  }) {
     // Generate unique ID if not exists
     article.id ??= const Uuid().v4();
 

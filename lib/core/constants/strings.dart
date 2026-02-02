@@ -6,6 +6,10 @@ import 'package:vyoma/features/home/pages/editor/services/get_mime_type.dart';
 class AppStrings {
   AppStrings._();
 
+  /// hive boxes
+  // saved articles storage
+  static const String articleStore = "article_store";
+
   // redirect URIs
   static const String redirectUri = "io.vyoma.news://login-callback/";
 
@@ -52,17 +56,17 @@ class AppStrings {
 
   /// SnackBar messages
   static final SnackBarMessages articleFailureLoading =
-  SnackBarMessages.fromJson({
-    "label": 'OH NO!',
-    "message": "Failed to load your article",
-    "actionButtonLabel": "Got it",
-  });
+      SnackBarMessages.fromJson({
+        "label": 'OH NO!',
+        "message": "Failed to load your article",
+        "actionButtonLabel": "Got it",
+      });
   static final SnackBarMessages cannotEditAuthorInfo =
-  SnackBarMessages.fromJson({
-    "duration": const Duration(seconds: 2),
-    "label": 'Info',
-    "message": 'Cannot edit author info',
-  });
+      SnackBarMessages.fromJson({
+        "duration": const Duration(seconds: 2),
+        "label": 'Info',
+        "message": 'Cannot edit author info',
+      });
   static final SnackBarMessages fileSizeTooBig = SnackBarMessages.fromJson({
     "duration": const Duration(seconds: 3),
     "label": 'Warning',
@@ -81,9 +85,9 @@ class AppStrings {
     "slug": "start-writing-your-first-article",
     "publishedDate": "2025-12-27T17:35:00Z",
     "thumbnailImage":
-    "https://www.geaves.com/media/catalog/product/cache/43ceea50484a8b0adcb18d996a748113/3/1/31552_5.webp",
+        "https://www.geaves.com/media/catalog/product/cache/43ceea50484a8b0adcb18d996a748113/3/1/31552_5.webp",
     "authorImage":
-    "https://www.geaves.com/media/catalog/product/cache/43ceea50484a8b0adcb18d996a748113/3/1/31552_5.webp",
+        "https://www.geaves.com/media/catalog/product/cache/43ceea50484a8b0adcb18d996a748113/3/1/31552_5.webp",
     "authorBio": "Your dedicated support team at Vyoma News.",
     "updatedAt": "2025-12-27T17:35:00Z",
     "location": "Global",
@@ -94,7 +98,7 @@ class AppStrings {
       "Your future articles will appear here once published.",
     ],
     "description":
-    "This is where your article summary will appear. Start writing to reach your audience!",
+        "This is where your article summary will appear. Start writing to reach your audience!",
     "articleUrl": null,
     "views": 0,
     "isExclusive": false,

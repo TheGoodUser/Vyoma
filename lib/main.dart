@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_quill/flutter_quill.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 import 'package:provider/provider.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:vyoma/core/services/api_services.dart';
@@ -23,6 +24,8 @@ import 'package:vyoma/features/home/pages/editor/providers/html_to_delta_provide
 import 'package:vyoma/features/home/pages/editor/providers/providers.dart';
 import 'package:vyoma/features/home/providers/bottom_navigation_provider.dart';
 import 'package:vyoma/features/home/providers/net_conn_validator_provider.dart';
+import 'package:vyoma/features/local_storage/articles/providers/article_store_provider.dart';
+import 'package:vyoma/features/local_storage/local_storage_services.dart';
 import 'package:vyoma/features/onboard/providers/acc_details_mgmt_provider.dart';
 import 'package:vyoma/features/onboard/providers/onboard_wrapper_provider.dart';
 
@@ -33,6 +36,8 @@ void main() async {
     url: ApiServices.supabaseBaseUrl!,
     anonKey: ApiServices.supabaseAnonKey!,
   );
+  await Hive.initFlutter();
+  await LocalStorageServices.initHiveBoxes();
   runApp(const MyApp());
 }
 
@@ -84,6 +89,8 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (context) => ArticleDeletionProvider()),
         // Id Card Transfer Provider
         ChangeNotifierProvider(create: (context) => IdCardTransferProvider()),
+        // Article Store Provider
+        ChangeNotifierProvider(create: (context) => ArticleStoreProvider()),
         // App Reset Provider
         ChangeNotifierProvider(create: (context) => AppResetProvider()),
       ],

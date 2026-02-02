@@ -4,6 +4,7 @@ import 'package:vyoma/core/constants/enums/article_category_enum.dart';
 class DashboardDetailsService {
   static final SupabaseClient _supabase = Supabase.instance.client;
   static final _articlesTable = "articles";
+  static final _articlesBucket = "article_details";
 
   DashboardDetailsService._();
 
@@ -77,10 +78,41 @@ class DashboardDetailsService {
     return {};
   }
 
-  /// Delete an article
-  static Future<void> deleteArticle(String articleId) async {
+  /// Delete an article table
+  static Future<void> deleteArticleTable(String articleId) async {
     final id = _currentUserId();
     if (id == null) return;
     await _supabase.from(_articlesTable).delete().eq('id', articleId);
+  }
+
+  /// Delete an article storage
+  static Future<void> deleteArticleStorage(
+    String channelId,
+    String articleId,
+  ) async {
+    final id = _currentUserId();
+    if (id == null) return;
+    final bucket = _supabase.storage.from(_articlesBucket);
+    final String basePath = '$channelId/$articleId';
+
+    List<String> allFilesToDelete = [];
+
+    /// Recursive traversing to get all the files in side these directories
+    for (String subDir in ['image', 'video', 'audio']) {
+      final String fullSubPath = '$basePath/$subDir';
+
+      // THE FILES
+      final List<FileObject> files = await bucket.list(path: fullSubPath);
+
+      if (files.isNotEmpty) {
+        allFilesToDelete.addAll(
+          files.map((file) => '$fullSubPath/${file.name}').toList(),
+        );
+      }
+    }
+
+    if (allFilesToDelete.isNotEmpty) {
+      await bucket.remove(allFilesToDelete);
+    }
   }
 }
