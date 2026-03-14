@@ -60,14 +60,18 @@ class ArticleStoreService {
   }
 
   /// Removing articles
-  static remove(String id) {
+  static remove(String id) async {
     if (_box.isNotEmpty && _box.containsKey(id)) {
-      _box.delete(id);
+      await _box.delete(id);
     }
   }
 
   static ValueListenable<Box> articleListenable() {
     return _box.listenable();
+  }
+
+  static void clear() async {
+    await _box.clear();
   }
 
   static bool _validateProviders(

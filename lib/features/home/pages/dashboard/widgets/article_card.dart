@@ -182,7 +182,10 @@ class _ArticleCardState extends State<ArticleCard> {
                         count: '${article.views ?? 0}',
                       ),
                       const SizedBox(width: 24),
-                      StatIcons(icon: Icons.share_outlined, count: '0'),
+                      StatIcons(
+                        icon: Icons.share_outlined,
+                        count: '${article.shares ?? 0}',
+                      ),
                       const SizedBox(width: 24),
                       StatIcons(icon: Icons.comment_outlined, count: '0'),
                     ],
@@ -237,7 +240,7 @@ class _ArticleCardState extends State<ArticleCard> {
                       Spacer(),
 
                       // Delete Article
-                      Consumer<ArticleDeletionProvider> (
+                      Consumer<ArticleDeletionProvider>(
                         builder: (context, provider, child) {
                           return SizedBox(
                             height: 32,
@@ -290,7 +293,7 @@ class _ArticleCardState extends State<ArticleCard> {
                                         .headlineMedium
                                         ?.copyWith(
                                           color: Colors.white,
-                                          fontSize: 14,
+                                          fontSize: 12,
                                         ),
                                   ),
                                 ),
@@ -306,6 +309,7 @@ class _ArticleCardState extends State<ArticleCard> {
                                     : Icon(
                                         Icons.delete_outline,
                                         color: Colors.white,
+                                        size: 15,
                                       ),
                               ),
                             ),
@@ -367,11 +371,14 @@ class _ArticleCardState extends State<ArticleCard> {
                               style: Theme.of(context).textTheme.headlineMedium
                                   ?.copyWith(
                                     color: Colors.blueGrey.shade700,
-                                    fontSize: 14,
+                                    fontSize: 12,
                                   ),
                             ),
                           ),
-                          icon: Icon(isUrlCopied ? Icons.done_all : Icons.copy),
+                          icon: Icon(
+                            isUrlCopied ? Icons.done_all : Icons.copy,
+                            size: 15,
+                          ),
                         ),
                       ),
                     ],

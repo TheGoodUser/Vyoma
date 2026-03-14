@@ -54,6 +54,7 @@ class ArticleStoreProvider extends ChangeNotifier {
   }
 
   void reset() {
+    ArticleStoreService.clear();
     _error = null;
     _isLoading = false;
     notifyListeners();

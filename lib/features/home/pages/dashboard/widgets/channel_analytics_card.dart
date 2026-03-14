@@ -12,7 +12,7 @@ class ChannelAnalyticsCard extends StatelessWidget {
     final provider = context.watch<ChannelAnalyticsProvider>();
     final ChannelAnalyticsModel details =
         provider.details ??
-        ChannelAnalyticsModel(totalViews: 0, totalArticles: 0);
+        ChannelAnalyticsModel(totalViews: 0, totalArticles: 0, totalShares: 0);
 
     return Container(
       padding: EdgeInsets.all(8),
@@ -48,10 +48,27 @@ class ChannelAnalyticsCard extends StatelessWidget {
                 ),
               ],
             ),
-            ChannelAnalyticsBox(
-              value: '0',
-              icon: Icon(Icons.timelapse_outlined, color: Color(0xFFE55050)),
-              description: 'pending articles by team',
+            Row(
+              spacing: 5,
+              children: [
+                Expanded(
+                  child: ChannelAnalyticsBox(
+                    value: details.totalShares.toString(),
+                    icon: Icon(Icons.share, color: Color(0xFFE55050)),
+                    description: 'total shares',
+                  ),
+                ),
+                Expanded(
+                  child: ChannelAnalyticsBox(
+                    value: '0',
+                    icon: Icon(
+                      Icons.timelapse_outlined,
+                      color: Color(0xFFE55050),
+                    ),
+                    description: 'pending story',
+                  ),
+                ),
+              ],
             ),
           ],
         ),

@@ -38,7 +38,7 @@ class SavedArticleCards extends StatelessWidget {
         if (context.mounted && confirmed != null) {
           // remove article
           if (confirmed) {
-            ArticleStoreService.remove(article.id!);
+            await ArticleStoreService.remove(article.id!);
           } else {
             // edit article
             Navigator.push(

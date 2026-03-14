@@ -1,28 +1,111 @@
 String hi2EngSlug(String sentence) {
   /// Mapping for consonants (default with 'a' sound)
   const Map<String, String> consonants = {
-    'क': 'ka', 'ख': 'kha', 'ग': 'ga', 'घ': 'gha', 'ङ': 'nga',
-    'च': 'cha', 'छ': 'chha', 'ज': 'ja', 'झ': 'jha', 'ञ': 'nya',
-    'ट': 'ta', 'ठ': 'tha', 'ड': 'da', 'ढ': 'dha', 'ण': 'na',
-    'त': 'ta', 'थ': 'tha', 'द': 'da', 'ध': 'dha', 'न': 'na',
-    'प': 'pa', 'फ': 'pha', 'ब': 'ba', 'भ': 'bha', 'म': 'ma',
-    'य': 'ya', 'र': 'ra', 'ल': 'la', 'व': 'va', 'श': 'sha',
-    'ष': 'sha', 'स': 'sa', 'ह': 'ha', 'ळ': 'la', 'क्ष': 'ksha',
-    'त्र': 'tra', 'ज्ञ': 'gya'
+    'क': 'ka',
+    'ख': 'kha',
+    'ग': 'ga',
+    'घ': 'gha',
+    'ङ': 'nga',
+    'च': 'cha',
+    'छ': 'chha',
+    'ज': 'ja',
+    'झ': 'jha',
+    'ञ': 'nya',
+    'ट': 'ta',
+    'ठ': 'tha',
+    'ड': 'da',
+    'ढ': 'dha',
+    'ण': 'na',
+    'त': 'ta',
+    'थ': 'tha',
+    'द': 'da',
+    'ध': 'dha',
+    'न': 'na',
+    'प': 'pa',
+    'फ': 'pha',
+    'ब': 'ba',
+    'भ': 'bha',
+    'म': 'ma',
+    'य': 'ya',
+    'र': 'ra',
+    'ल': 'la',
+    'व': 'va',
+    'श': 'sha',
+    'ष': 'sha',
+    'स': 'sa',
+    'ह': 'ha',
+    'ळ': 'la',
+    'क्ष': 'ksha',
+    'त्र': 'tra',
+    'ज्ञ': 'gya',
   };
 
   /// Mapping for matras (vowel signs)
   const Map<String, String> matras = {
-    'ा': 'a', 'ि': 'i', 'ी': 'ee', 'ु': 'u', 'ू': 'oo',
-    'ृ': 'ri', 'े': 'e', 'ै': 'ai', 'ो': 'o', 'ौ': 'au',
-    'ं': 'n', 'ः': 'ah', '़': '', 'ाँ': 'an'
+    'ा': 'a',
+    'ि': 'i',
+    'ी': 'ee',
+    'ु': 'u',
+    'ू': 'oo',
+    'ृ': 'ri',
+    'े': 'e',
+    'ै': 'ai',
+    'ो': 'o',
+    'ौ': 'au',
+    'ं': 'n',
+    'ः': 'ah',
+    '़': '',
+    'ाँ': 'an',
   };
 
   /// Mapping for independent vowels
   const Map<String, String> vowels = {
-    'अ': 'a', 'आ': 'aa', 'इ': 'i', 'ई': 'ee', 'उ': 'u', 'ऊ': 'oo',
-    'ऋ': 'ri', 'ए': 'e', 'ऐ': 'ai', 'ओ': 'o', 'औ': 'au'
+    'अ': 'a',
+    'आ': 'aa',
+    'इ': 'i',
+    'ई': 'ee',
+    'उ': 'u',
+    'ऊ': 'oo',
+    'ऋ': 'ri',
+    'ए': 'e',
+    'ऐ': 'ai',
+    'ओ': 'o',
+    'औ': 'au',
   };
+
+  /// Special characters
+  /// // A "Cheat Sheet" of Dart Characters
+  var specialCharacters = [
+    '!',
+    '@',
+    '#',
+    '\$',
+    '%',
+    '^',
+    '&',
+    '*',
+    '(',
+    ')',
+    '-',
+    '+',
+    '=',
+    '{',
+    '}',
+    '[',
+    ']',
+    '|',
+    '\\',
+    ':',
+    ';',
+    '"',
+    '<',
+    '>',
+    ',',
+    '.',
+    '?',
+    '/',
+    '।',
+  ];
 
   /// Halant/Virama
   const String virama = '्';
@@ -41,6 +124,8 @@ String hi2EngSlug(String sentence) {
       // 1. Handle Independent Vowels
       if (vowels.containsKey(char)) {
         res += vowels[char]!;
+      } else if (specialCharacters.contains(char)) {
+        res = res.replaceAll(char, '');
       }
       // 2. Handle Consonants
       else if (consonants.containsKey(char)) {

@@ -21,6 +21,7 @@ class ArticleModel {
   int? views;
   bool? isExclusive;
   String? channelId;
+  int? shares;
 
   ArticleModel({
     this.id,
@@ -43,6 +44,7 @@ class ArticleModel {
     this.views,
     this.isExclusive = false,
     this.channelId,
+    this.shares,
   });
 
   ArticleModel.fromJson(Map<String, dynamic> json) {
@@ -70,6 +72,7 @@ class ArticleModel {
     views = json['views'];
     isExclusive = json['isExclusive'];
     channelId = json['channelId'];
+    shares = json['shares'] ?? 0;
   }
 
   Map<String, dynamic> toJson() {
@@ -94,6 +97,7 @@ class ArticleModel {
     data['views'] = views;
     data['isExclusive'] = isExclusive;
     data['channelId'] = channelId;
+    data['shares'] = shares ?? 0;
     return data;
   }
 }

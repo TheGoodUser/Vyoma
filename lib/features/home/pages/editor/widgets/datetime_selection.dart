@@ -14,7 +14,7 @@ class DatetimeSelection extends StatelessWidget {
     String? publishedDate = provider.article!.publishedDate;
     return GestureDetector(
       onTap: () async {
-        DateTime? date = await showDatePicker(
+        DateTime? pickedDate = await showDatePicker(
           context: context,
           firstDate: AppStrings.dateTimeInitial,
           lastDate: AppStrings.dateTimeFinal,
@@ -28,18 +28,27 @@ class DatetimeSelection extends StatelessWidget {
           },
         );
 
-        if (date != null && context.mounted) {
-          DateTime currentTime = DateTime.now();
-          // add current time
-          final dateTime = date.add(
-            Duration(
-              hours: currentTime.hour,
-              minutes: currentTime.minute,
-              seconds: currentTime.second,
-            ),
-          );
-          provider.article!.publishedDate = dateTime.toIso8601String();
-          provider.notify();
+        if (context.mounted) {
+          if (pickedDate != null) {
+            final TimeOfDay? pickedTime = await showTimePicker(
+              context: context,
+              initialTime: TimeOfDay.now(),
+            );
+
+            if (pickedTime != null) {
+              final dateTime = DateTime(
+                pickedDate.year,
+                pickedDate.month,
+                pickedDate.day,
+                pickedTime.hour,
+                pickedTime.minute,
+              );
+
+              // add current time
+              provider.article!.publishedDate = dateTime.toIso8601String();
+              provider.notify();
+            }
+          }
         }
       },
       child: Column(

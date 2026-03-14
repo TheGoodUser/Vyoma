@@ -73,7 +73,7 @@ class ArticleUploadProvider extends ChangeNotifier {
       await ArticleUploadService.upsertToTable(article.toJson(), article.id!);
 
       /// Remove the article from draft (if it exists there)
-      ArticleStoreService.remove(article.id!);
+      await ArticleStoreService.remove(article.id!);
       return true;
     } catch (e) {
       _setError(e);
