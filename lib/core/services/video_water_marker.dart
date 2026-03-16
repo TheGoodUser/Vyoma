@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:vyoma/features/home/pages/editor/services/get_file_extension.dart';
+import 'package:vyoma/features/home/screens/editor/services/get_file_extension.dart';
 import 'package:watermark_kit/watermark_kit.dart';
 
 class VideoWaterMarker {

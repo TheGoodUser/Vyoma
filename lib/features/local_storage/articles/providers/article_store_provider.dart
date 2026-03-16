@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart' as foundation;
 import 'package:flutter/material.dart';
-import 'package:vyoma/features/home/pages/editor/providers/article_content_provider.dart';
-import 'package:vyoma/features/home/pages/editor/providers/delta_to_html_provider.dart';
+import 'package:vyoma/features/home/screens/editor/providers/article_content_provider.dart';
+import 'package:vyoma/features/home/screens/editor/providers/delta_to_html_provider.dart';
 import 'package:vyoma/features/local_storage/articles/services/article_store_services.dart';
 import 'package:vyoma/features/onboard/providers/acc_details_mgmt_provider.dart';
 

@@ -1,7 +1,7 @@
 import 'package:intl/intl.dart';
-import 'package:vyoma/features/home/pages/editor/models/snack_bar_messages.dart';
-import 'package:vyoma/features/home/pages/editor/services/get_file_extension.dart';
-import 'package:vyoma/features/home/pages/editor/services/get_mime_type.dart';
+import 'package:vyoma/features/home/screens/editor/models/snack_bar_messages.dart';
+import 'package:vyoma/features/home/screens/editor/services/get_file_extension.dart';
+import 'package:vyoma/features/home/screens/editor/services/get_mime_type.dart';
 
 class AppStrings {
   AppStrings._();

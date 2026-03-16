@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:vyoma/features/home/pages/editor/models/snack_bar_messages.dart';
+import 'package:vyoma/features/home/screens/editor/models/snack_bar_messages.dart';
 
 class CustomSnackBar {
   static SnackBar inform({required SnackBarMessages snackBarMessages}) {

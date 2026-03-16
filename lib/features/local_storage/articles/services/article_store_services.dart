@@ -5,9 +5,9 @@ import 'package:vyoma/core/constants/strings.dart';
 import 'package:vyoma/core/models/article_model.dart';
 import 'package:vyoma/core/services/hindi_eng_slug_generator.dart';
 import 'package:vyoma/core/services/read_time_calculator.dart';
-import 'package:vyoma/features/home/pages/editor/providers/article_content_provider.dart';
-import 'package:vyoma/features/home/pages/editor/providers/delta_to_html_provider.dart';
-import 'package:vyoma/features/home/pages/editor/services/data_upload_service.dart';
+import 'package:vyoma/features/home/screens/editor/providers/article_content_provider.dart';
+import 'package:vyoma/features/home/screens/editor/providers/delta_to_html_provider.dart';
+import 'package:vyoma/features/home/screens/editor/services/data_upload_service.dart';
 import 'package:vyoma/features/onboard/providers/acc_details_mgmt_provider.dart';
 
 class ArticleStoreService {
