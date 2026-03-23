@@ -17,6 +17,7 @@ import 'package:vyoma/features/home/screens/editor/providers/providers.dart';
 import 'package:vyoma/features/home/providers/bottom_navigation_provider.dart';
 import 'package:vyoma/features/home/providers/net_conn_validator_provider.dart';
 import 'package:vyoma/features/local_storage/articles/providers/article_store_provider.dart';
+import 'package:vyoma/features/local_storage/onboard_status/providers/onboard_status_provider.dart';
 import 'package:vyoma/features/onboard/providers/acc_details_mgmt_provider.dart';
 import 'package:vyoma/features/onboard/providers/onboard_wrapper_provider.dart';
 
@@ -46,5 +47,6 @@ class ResetMethods {
     Provider.of<ArticleStoreProvider>(context, listen: false).reset,
     Provider.of<ArticleDeletionProvider>(context, listen: false).reset,
     Provider.of<NetConnValidatorProvider>(context, listen: false).reset,
+    Provider.of<OnboardStatusProvider>(context, listen: false).reset,
   ];
 }

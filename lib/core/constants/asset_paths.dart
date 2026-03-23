@@ -11,8 +11,6 @@ class AssetPaths {
   static const stars = "${_assetsPath}stars.png";
   static const google = "${_assetsPath}google.png";
 
-
   // network error image path
-  // static const String networkErrorImg = '${_imagesPath}network_error_logo.png';
-
+  static const String networkErrorImg = '${_imagesPath}network_error_logo.png';
 }

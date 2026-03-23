@@ -85,6 +85,7 @@ class _SearchFieldState extends State<SearchField> {
                               ),
                             ),
                           ),
+
                           ...List.generate(searchProvider.results!.length, (
                             index,
                           ) {
@@ -215,11 +216,40 @@ class _SearchFieldState extends State<SearchField> {
                 );
               }
 
-              if (provider.hasError) {
-                return Text(provider.error);
-              }
-
-              return LinearProgressIndicator();
+              return TextField(
+                focusNode: _focusNode,
+                controller: _searchTextController,
+                decoration: InputDecoration(
+                  hintText: 'Search Your Article...',
+                  hintStyle: Theme.of(context).textTheme.headlineSmall!
+                      .copyWith(color: Colors.grey.shade500),
+                  suffixIcon: _searchTextController.text.isNotEmpty
+                      ? IconButton(
+                          icon: const Icon(Icons.clear),
+                          onPressed: () => _searchTextController.clear(),
+                        )
+                      : null,
+                ),
+                onTap: () async {
+                  if (!provider.hasError && provider.hasData) {
+                    _portalController.show();
+                  }
+                },
+                onChanged: (value) async {
+                  if (!provider.hasError && provider.hasData) {
+                    if (value.isNotEmpty) {
+                      _portalController.show();
+                      await context.read<SearchResultsProvider>().fetchMatches(
+                        _searchTextController.text.trim(),
+                        provider.details.channelId!,
+                      );
+                    } else {
+                      _portalController.hide();
+                    }
+                  }
+                },
+                style: Theme.of(context).textTheme.headlineLarge,
+              );
             },
           ),
         ),

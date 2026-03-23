@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:vyoma/core/constants/asset_paths.dart';
 import 'package:vyoma/core/constants/enums/article_category_enum.dart';
 import 'package:vyoma/core/constants/strings.dart';
 import 'package:vyoma/core/models/article_model.dart';
@@ -52,6 +53,7 @@ class _ArticleCardState extends State<ArticleCard> {
 
     final ImageProvider coverImage = NetworkImage(article.thumbnailImage!);
     final ImageProvider authorImage = NetworkImage(article.authorImage!);
+    final ImageProvider errorImage = AssetImage(AssetPaths.networkErrorImg);
 
     final acProvider = context.read<AccDetailsMgmtProvider>();
 
@@ -91,6 +93,13 @@ class _ArticleCardState extends State<ArticleCard> {
                         width: double.infinity,
                         image: coverImage,
                         fit: BoxFit.cover,
+                        errorBuilder: (context, error, stackTrace) {
+                          return Image(
+                            image: errorImage,
+                            width: double.infinity,
+                            fit: BoxFit.cover,
+                          );
+                        },
                       ),
                     ),
 

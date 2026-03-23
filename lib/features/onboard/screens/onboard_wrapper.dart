@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:vyoma/features/home/home.dart';
-import 'package:vyoma/features/onboard/providers/onboard_wrapper_provider.dart';
+import 'package:vyoma/features/local_storage/onboard_status/providers/onboard_status_provider.dart';
 import 'package:vyoma/features/onboard/screens/personal_details_form.dart';
 
 /// This manages the onboarding of the new users, and redirects them to Home
@@ -18,13 +18,13 @@ class _OnboardWrapperState extends State<OnboardWrapper> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-      context.read<OnboardWrapperProvider>().checkOnboardingStatus();
+      context.read<OnboardStatusProvider>().startChecking();
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    return Consumer<OnboardWrapperProvider>(
+    return Consumer<OnboardStatusProvider>(
       builder: (context, provider, child) {
         if (provider.isLoading) {
           return Scaffold(
@@ -34,7 +34,7 @@ class _OnboardWrapperState extends State<OnboardWrapper> {
           );
         }
 
-        return provider.isOnboardingComplete ? Home() : PersonalDetailsForm();
+        return provider.onBoardComplete ? Home() : PersonalDetailsForm();
       },
     );
   }

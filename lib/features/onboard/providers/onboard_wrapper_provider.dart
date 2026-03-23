@@ -16,6 +16,7 @@ class OnboardWrapperProvider extends ChangeNotifier {
 
     try {
       _isOnboardingComplete =
+      _isOnboardingComplete =
           await AccountDetailsService.isOnboardingComplete();
     } catch (e) {
       debugPrint('[ACCOUNT_DETAILS_SERVICE]: $e');

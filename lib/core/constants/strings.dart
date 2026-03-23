@@ -10,6 +10,9 @@ class AppStrings {
   // saved articles storage
   static const String articleStore = "article_store";
 
+  // saved users profile info
+  static const String userProfileStore = "profile_store";
+
   // redirect URIs
   static const String redirectUri = "io.vyoma.news://login-callback/";
 

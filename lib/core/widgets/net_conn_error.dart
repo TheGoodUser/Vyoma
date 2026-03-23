@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:vyoma/core/services/app_refresh.dart';
 
 class NetConnErrorBottomSheet extends StatefulWidget {
   const NetConnErrorBottomSheet({super.key});
@@ -15,7 +16,7 @@ class _NetConnErrorBottomSheetState extends State<NetConnErrorBottomSheet> {
     setState(() {
       _isRefreshing = true;
     });
-    await Future.delayed(Duration(seconds: 2));
+    await AppRefresh.refresh(context);
     setState(() {
       _isRefreshing = false;
     });

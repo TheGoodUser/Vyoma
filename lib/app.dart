@@ -14,6 +14,7 @@ import 'package:vyoma/features/home/screens/account/providers/providers.dart';
 import 'package:vyoma/features/home/screens/dashboard/providers/providers.dart';
 import 'package:vyoma/features/home/screens/editor/providers/providers.dart';
 import 'package:vyoma/features/local_storage/articles/providers/article_store_provider.dart';
+import 'package:vyoma/features/local_storage/onboard_status/providers/onboard_status_provider.dart';
 import 'package:vyoma/features/onboard/providers/acc_details_mgmt_provider.dart';
 import 'package:vyoma/features/onboard/providers/onboard_wrapper_provider.dart';
 
@@ -68,6 +69,8 @@ class App extends StatelessWidget {
         ChangeNotifierProvider(create: (context) => ArticleStoreProvider()),
         // Channel Analytics Provider
         ChangeNotifierProvider(create: (context) => ChannelAnalyticsProvider()),
+        // Onboard Status Provider
+        ChangeNotifierProvider(create: (context) => OnboardStatusProvider()),
         // App Reset Provider
         ChangeNotifierProvider(create: (context) => AppResetProvider()),
       ],

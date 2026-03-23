@@ -3,7 +3,10 @@ import 'package:vyoma/core/constants/strings.dart';
 
 class LocalStorageServices {
   /// List of all the hive boxes in the app
-  static final List<String> _hiveBoxes = [AppStrings.articleStore];
+  static final List<String> _hiveBoxes = [
+    AppStrings.articleStore,
+    AppStrings.userProfileStore,
+  ];
 
   static initHiveBoxes() async {
     await Future.wait(
@@ -24,5 +27,4 @@ class LocalStorageServices {
       }),
     );
   }
-
 }
