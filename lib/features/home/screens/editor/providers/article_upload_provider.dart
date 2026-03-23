@@ -1,3 +1,4 @@
+import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/foundation.dart' as foundation;
 import 'package:flutter/material.dart';
 import 'package:uuid/uuid.dart';
@@ -76,6 +77,10 @@ class ArticleUploadProvider extends ChangeNotifier {
       await ArticleStoreService.remove(article.id!);
       return true;
     } catch (e) {
+      FirebaseAnalytics.instance.logEvent(
+        name: 'article_upload_error',
+        parameters: {"logs": e.toString()},
+      );
       _setError(e);
     } finally {
       _setLoading(false);

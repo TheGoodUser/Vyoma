@@ -59,6 +59,8 @@ dependencies:
   watermark_kit: ^2.1.1
   image: ^4.7.2
   hive_flutter: ^1.1.0
+  firebase_core: ^4.5.0
+  firebase_analytics: ^12.1.3
 
 
 dev_dependencies:

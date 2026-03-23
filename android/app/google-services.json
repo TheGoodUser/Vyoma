@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "930840550391",
+    "project_id": "project-vyoma",
+    "storage_bucket": "project-vyoma.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:930840550391:android:eb658d845b4ba96b7eecf2",
+        "android_client_info": {
+          "package_name": "news.vyoma.vyoma"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDNGE2CGHCBX9gnkXQhxzkuVtT1gI3V8xA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
