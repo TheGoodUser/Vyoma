@@ -1,153 +1,98 @@
 import 'package:flutter/material.dart';
-import 'package:shimmer/shimmer.dart';
-import 'package:vyoma/core/constants/asset_paths.dart';
-import 'package:vyoma/features/home/home.dart';
 
-class NetConnError extends StatefulWidget {
-  const NetConnError({super.key});
+class NetConnErrorBottomSheet extends StatefulWidget {
+  const NetConnErrorBottomSheet({super.key});
 
   @override
-  State<NetConnError> createState() => _NetConnErrorState();
+  State<NetConnErrorBottomSheet> createState() =>
+      _NetConnErrorBottomSheetState();
 }
 
-class _NetConnErrorState extends State<NetConnError> {
-  bool shownShimmer = false;
+class _NetConnErrorBottomSheetState extends State<NetConnErrorBottomSheet> {
+  bool _isRefreshing = false;
 
-  Future<void> setShownShimmer(bool value) async {
-    await Future.delayed(const Duration(milliseconds: 500));
+  void _refresh() async {
     setState(() {
-      shownShimmer = value;
+      _isRefreshing = true;
+    });
+    await Future.delayed(Duration(seconds: 2));
+    setState(() {
+      _isRefreshing = false;
     });
   }
 
   @override
-  void initState() {
-    super.initState();
-    setShownShimmer(true);
-  }
-
-  @override
   Widget build(BuildContext context) {
-    if (!shownShimmer) {
-      return _shimmerScaffold();
-    }
-
-    return Scaffold(
-      body: SizedBox(
-        width: double.infinity,
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            // logo
-            Image.asset(height: 220, AssetPaths.networkErrorImg),
-            const SizedBox(height: 10),
-            // No internet connection
-            Text(
-              'No internet connection',
-              style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                fontSize: 16,
-                color: Colors.black,
-              ),
-            ),
-            const SizedBox(height: 5),
-            // Please check your network
-            Text(
-              'Please check your network',
-              style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                fontSize: 13,
-                color: Colors.grey.shade600,
-              ),
-            ),
-            const SizedBox(height: 20),
-            // Try again
-            SizedBox(
-              height: 35,
-              child: OutlinedButton(
-                style: OutlinedButton.styleFrom(
-                  padding: EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                ),
-                onPressed: () {
-                  Navigator.pushReplacement(
-                    context,
-                    MaterialPageRoute(builder: (context) => Home()),
-                  );
-                },
-                child: Text(
-                  'Try again',
-                  style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                    fontSize: 14,
-                    color: Colors.redAccent,
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _shimmerScaffold() {
-    return Scaffold(
-      body: Shimmer.fromColors(
-        baseColor: Colors.grey.shade300,
-        highlightColor: Colors.grey.shade100,
-        child: SizedBox(
-          width: double.infinity,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              // Logo / Illustration placeholder
-              Container(
-                width: 220,
-                height: 220,
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(20),
-                ),
-              ),
-              const SizedBox(height: 24),
-
-              // Title placeholder
-              Container(
-                width: 240,
-                height: 20,
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(4),
-                ),
-              ),
-              const SizedBox(height: 12),
-
-              // Subtitle placeholder
-              Container(
-                width: 180,
-                height: 14,
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(4),
-                ),
-              ),
-              const SizedBox(height: 40),
-
-              // Button placeholder
-              Container(
-                width: 140,
-                height: 40,
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: Colors.grey.shade300, width: 1.5),
-                ),
-              ),
-            ],
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        border: Border.all(color: Colors.redAccent, width: 2),
+        borderRadius: BorderRadius.circular(15),
+        boxShadow: [
+          BoxShadow(
+            color: Color.fromRGBO(0, 0, 0, 0.09),
+            blurRadius: 1,
+            spreadRadius: 0,
+            offset: Offset(0, 2),
           ),
-        ),
+          BoxShadow(
+            color: Color.fromRGBO(0, 0, 0, 0.09),
+            blurRadius: 2,
+            spreadRadius: 0,
+            offset: Offset(0, 4),
+          ),
+          BoxShadow(
+            color: Color.fromRGBO(0, 0, 0, 0.09),
+            blurRadius: 4,
+            spreadRadius: 0,
+            offset: Offset(0, 8),
+          ),
+          BoxShadow(
+            color: Color.fromRGBO(0, 0, 0, 0.09),
+            blurRadius: 8,
+            spreadRadius: 0,
+            offset: Offset(0, 16),
+          ),
+          BoxShadow(
+            color: Color.fromRGBO(0, 0, 0, 0.09),
+            blurRadius: 16,
+            spreadRadius: 0,
+            offset: Offset(0, 32),
+          ),
+        ],
+      ),
+      margin: const EdgeInsets.all(50),
+      padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 20),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisSize: MainAxisSize.min,
+        spacing: 10,
+        children: [
+          // No internet connection
+          Text(
+            'No internet connection',
+            style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+              fontSize: 16,
+              color: Colors.black,
+            ),
+          ),
+
+          // Try again button
+          IconButton(
+            style: IconButton.styleFrom(
+              padding: const EdgeInsets.all(8),
+              side: BorderSide(color: Colors.redAccent),
+            ),
+            onPressed: _refresh,
+            icon: _isRefreshing
+                ? SizedBox(
+                    width: 25,
+                    height: 25,
+                    child: CircularProgressIndicator(color: Colors.redAccent),
+                  )
+                : Icon(Icons.refresh, color: Colors.redAccent),
+          ),
+        ],
       ),
     );
   }

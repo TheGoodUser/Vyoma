@@ -241,7 +241,7 @@ class _SearchFieldState extends State<SearchField> {
           elevation: 8,
           child: Container(
             constraints: BoxConstraints(maxHeight: height * .55),
-            width: width - width * .05,
+            width: width * .4,
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(15),

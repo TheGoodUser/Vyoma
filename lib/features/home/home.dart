@@ -4,11 +4,11 @@ import 'package:provider/provider.dart';
 import 'package:vyoma/core/services/app_refresh.dart';
 import 'package:vyoma/core/widgets/net_conn_error.dart';
 import 'package:vyoma/features/home/on_app_exit.dart';
+import 'package:vyoma/features/home/providers/bottom_navigation_provider.dart';
+import 'package:vyoma/features/home/providers/net_conn_validator_provider.dart';
 import 'package:vyoma/features/home/screens/account/screens/account_page.dart';
 import 'package:vyoma/features/home/screens/dashboard/pages/dashboard_page.dart';
 import 'package:vyoma/features/home/screens/editor/screens/editor.dart';
-import 'package:vyoma/features/home/providers/bottom_navigation_provider.dart';
-import 'package:vyoma/features/home/providers/net_conn_validator_provider.dart';
 
 class Home extends StatefulWidget {
   const Home({super.key});
@@ -82,32 +82,37 @@ class _HomeState extends State<Home> {
       },
       child: Consumer<NetConnValidatorProvider>(
         builder: (context, connProvider, child) {
-          if (connProvider.connected) {
-            return Scaffold(
-              body: pages.values.toList()[pageIndexProvider.index],
-              bottomNavigationBar: Theme(
-                data: Theme.of(context).copyWith(
-                  splashColor: Color(0xFFFFE8CD),
-                  highlightColor: Colors.transparent,
-                ),
-                child: BottomNavigationBar(
-                  currentIndex: pageIndexProvider.index,
-                  onTap: (int index) {
-                    pageIndexProvider.updateIndex(index);
-                  },
-                  backgroundColor: Color(0xFFEDFFF0),
-                  elevation: 2,
-                  selectedLabelStyle: Theme.of(context).textTheme.labelSmall
-                      ?.copyWith(fontSize: 10, fontWeight: FontWeight.w500),
-                  unselectedLabelStyle: Theme.of(context).textTheme.labelSmall
-                      ?.copyWith(fontSize: 10, fontWeight: FontWeight.w500),
-                  items: pages.keys.toList(),
-                ),
+          return Scaffold(
+            body: Stack(
+              children: [
+                pages.values.toList()[pageIndexProvider.index],
+                if (!connProvider.connected)
+                  Align(
+                    alignment: Alignment.topCenter,
+                    child: NetConnErrorBottomSheet(),
+                  ),
+              ],
+            ),
+            bottomNavigationBar: Theme(
+              data: Theme.of(context).copyWith(
+                splashColor: Color(0xFFFFE8CD),
+                highlightColor: Colors.transparent,
               ),
-            );
-          } else {
-            return NetConnError();
-          }
+              child: BottomNavigationBar(
+                currentIndex: pageIndexProvider.index,
+                onTap: (int index) {
+                  pageIndexProvider.updateIndex(index);
+                },
+                backgroundColor: Color(0xFFEDFFF0),
+                elevation: 2,
+                selectedLabelStyle: Theme.of(context).textTheme.labelSmall
+                    ?.copyWith(fontSize: 10, fontWeight: FontWeight.w500),
+                unselectedLabelStyle: Theme.of(context).textTheme.labelSmall
+                    ?.copyWith(fontSize: 10, fontWeight: FontWeight.w500),
+                items: pages.keys.toList(),
+              ),
+            ),
+          );
         },
       ),
     );

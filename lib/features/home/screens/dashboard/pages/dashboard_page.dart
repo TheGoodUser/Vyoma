@@ -118,7 +118,7 @@ class _DashboardPageState extends State<DashboardPage> {
     children: [
       SizedBox(
         width: constraints.maxWidth * .4,
-        child: Column(
+        child: ListView(
           children: [
             Row(children: [SearchField(), NotificationBuilder()]),
             const SizedBox(height: 20),

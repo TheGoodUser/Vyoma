@@ -13,6 +13,6 @@ class AssetPaths {
 
 
   // network error image path
-  static const String networkErrorImg = '${_imagesPath}network_error_logo.png';
+  // static const String networkErrorImg = '${_imagesPath}network_error_logo.png';
 
 }
